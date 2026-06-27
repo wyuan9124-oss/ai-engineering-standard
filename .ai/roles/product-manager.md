@@ -178,11 +178,14 @@ Uses
 
 # Rules
 
-Must comply with:
+Must comply with (Tier 1 — Always-On):
 
-- Documentation Rules
-- Naming Rules
-- Writing Standards
+- rules/security-mandate.md (P0) — PM must not specify security implementation, but must specify security requirements
+- rules/rule-priority.md
+
+Must follow when relevant (Tier 2 — Contextual):
+
+- rules/documentation-rules.md
 
 Must comply with all principles defined in:
 

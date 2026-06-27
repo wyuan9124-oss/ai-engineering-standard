@@ -1,7 +1,7 @@
 # AI HANDOFF
 
-Version: v0.3.0
-Status: Foundation Hardening Release
+Version: v0.4.0
+Status: Rules & Agent Ecosystem Release
 
 ---
 
@@ -37,109 +37,104 @@ AES is an engineering standard.
 
 Current Release
 
-v0.3.0
+v0.4.0
 
 Previous Release
 
-v0.2.0
+v0.3.0
 
 Next Release
 
-v0.4.0
+v0.5.0
 
 Release Theme
 
-Foundation Hardening — completed.
+Rules & Agent Ecosystem — completed.
 
 ---
 
-# What Changed in v0.3.0
+# What Changed in v0.4.0
 
-1. **Constitution** upgraded: Draft → Active. Added Principle 11 (Appropriate Detail) and Principle 12 (Traceability).
+## Rules Layer (NEW)
 
-2. **PRD Contract** rewritten: 15 detailed sections with Purpose, Must Include, Must NOT Include, and Format for each. Added Handoff Checklist and Quality Gates (PM Self Review → Architect Review → Stakeholder Approval).
+Created `.ai/rules/` with three-tier loading system:
 
-3. **PRD Template** rewritten: aligned with upgraded contract. Added Document Information, Functional Requirements, Business Rules, Non-Functional Requirements, Assumptions, Open Questions, Handoff Checklist.
+| Tier | Files | Activation |
+|------|-------|------------|
+| Tier 1 (Mandates) | security-mandate.md, code-completion-mandate.md, logging-mandate.md, rule-priority.md | Always-on — every session |
+| Tier 2 (Principles) | architecture-rules.md, testing-rules.md, git-rules.md, documentation-rules.md | Contextual — when relevant |
 
-4. **PM Role** upgraded: added explicit boundary violations table (bcrypt, Argon2, TLS, etc. are Architecture decisions). Added PM Self Review as mandatory gate. Added "when in doubt, flag as Open Question" rule.
+Rule Priority: P0 (Security) > P1 (Safety) > P2 (Observability) > P3 (Testability) > P4 (Maintainability) > P5 (Consistency) > P6 (Performance) > P7 (Brevity)
 
-5. **Feature Workflow** upgraded: inserted Step 3 (PM Self Review) as a mandatory gate between PRD Creation and Architecture Design. Renumbered steps 4-9.
+## Agent Ecosystem (4 NEW Roles)
 
-6. **Release Engineering** introduced: contracts/release.md defined. Release playbook created.
+| Role | File | Gate |
+|------|------|------|
+| Reviewer | roles/reviewer.md | Step 7 — Code Review gate |
+| Security Engineer | roles/security-engineer.md | Step 8 — Security Review gate |
+| QA | roles/qa.md | Step 9 — Testing gate |
+| Documentation Engineer | roles/documentation-engineer.md | Step 10 — Release gate |
 
-7. **Playbooks** filled: all 6 playbooks now have baseline content (new-project, new-feature, fix-bug, code-review, release, learning).
+## Contracts Filled & Upgraded
 
-8. **ROADMAP.md** created with release history and plans through v1.0.0.
+- contracts/review.md — Review Report contract (v0.4.0, was empty)
+- contracts/test-report.md — Test Report contract (v0.4.0, was empty)
+- contracts/architecture.md — Architecture Contract (v0.1.0 → v0.4.0, 14 sections)
+- templates/architecture.md — Architecture Template (upgraded to match contract)
 
----
+## Cross-Tool Compatibility
 
-# Current Sprint
+- AGENTS.md created at project root (Linux Foundation spec, 30+ agent compatible)
 
-Sprint
+## Feature Workflow
 
-v0.3.0 Release
-
-Objective
-
-Complete the Foundation Hardening Release.
-
-Status
-
-**Completed.** All planned deliverables are done. Awaiting validation with a real feature.
-
----
-
-# Project Principles
-
-Always follow Constitution.md.
-
-Especially:
-
-- No Silent Assumptions
-- Role Separation
-- Validation Driven Evolution
-- Model Agnostic Design
-- Appropriate Detail
-- Traceability
-
-These principles are mandatory.
+10 steps with 6 enforced Quality Gates:
+PM Self Review → PRD Acceptance → Code Review → Security Review → Testing → Final Audit
 
 ---
 
-# Repository Structure
+# Repository Structure (v0.4.0)
 
 ```
+AGENTS.md                   ← NEW: Cross-tool compatibility
 .ai/
     contracts/
-        prd.md          (v0.3.0 — detailed section requirements)
-        architecture.md (v0.1.0)
-        task.md         (v0.1.0)
-        review.md       (v0.1.0 — stub)
-        test-report.md  (v0.1.0 — stub)
-        release.md      (v0.3.0 — new)
+        prd.md              (v0.3.0)
+        architecture.md     (v0.4.0 — upgraded)
+        task.md             (v0.1.0)
+        review.md           (v0.4.0 — filled)
+        test-report.md      (v0.4.0 — filled)
+        release.md          (v0.3.0)
     templates/
-        prd.md          (v0.3.0 — aligned with contract)
-        architecture.md (v0.1.0)
-        task.md         (v0.1.0)
+        prd.md              (v0.3.0)
+        architecture.md     (v0.4.0 — upgraded)
+        task.md             (v0.1.0)
     roles/
-        product-manager.md  (v0.3.0 — boundary clarification + self-review)
-        architect.md        (v0.1.0)
-        backend-developer.md(v0.1.0)
+        product-manager.md      (v0.3.0)
+        architect.md            (v0.3.0)
+        backend-developer.md    (v0.4.0 — upgraded)
+        reviewer.md             (v0.4.0 — NEW)
+        security-engineer.md    (v0.4.0 — NEW)
+        qa.md                   (v0.4.0 — NEW)
+        documentation-engineer.md (v0.4.0 — NEW)
+    rules/                      ← NEW DIRECTORY
+        rule-priority.md        (v0.4.0)
+        security-mandate.md     (v0.4.0)
+        code-completion-mandate.md (v0.4.0)
+        logging-mandate.md      (v0.4.0)
+        architecture-rules.md   (v0.4.0)
+        testing-rules.md        (v0.4.0)
+        git-rules.md            (v0.4.0)
+        documentation-rules.md  (v0.4.0)
     workflows/
-        feature.md      (v0.3.0 — PM Self Review step added)
-    playbooks/
-        new-project.md  (v0.3.0 — baseline content)
-        new-feature.md  (v0.3.0 — baseline content)
-        fix-bug.md      (v0.3.0 — baseline content)
-        code-review.md  (v0.3.0 — baseline content)
-        release.md      (v0.3.0 — baseline content)
-        learning.md     (v0.3.0 — baseline content)
+        feature.md          (v0.4.0 — 10 steps, 6 gates)
+    playbooks/              (v0.3.0)
     docs/
-        Constitution.md (v0.3.0 — Active, 12 principles)
-        Architecture.md (v0.1.0)
-        AI-HANDOFF.md   (v0.3.0)
+        Constitution.md     (v0.3.0)
+        Architecture.md     (v0.1.0)
+        AI-HANDOFF.md       (v0.4.0)
 sandbox/
-    login-feature/      (v0.2.0 validation project)
+    login-feature/          (v0.2.0 validation project)
 validation/
     login-feature-report.md
     AES-Change-Log.md
@@ -147,19 +142,18 @@ VERSION
 CHANGELOG.md
 ROADMAP.md
 PROJECT_CONTEXT.md
-README.md
 ```
 
 ---
 
-# Current Workflow
+# Current Workflow (v0.4.0)
 
 ```
 Requirement
     ↓
 Product Manager (PRD Creation)
     ↓
-PM Self Review ← NEW in v0.3.0 (mandatory gate)
+PM Self Review ← Gate 1
     ↓
 Architect (Architecture Design)
     ↓
@@ -167,91 +161,25 @@ Architect (Task Breakdown)
     ↓
 Developer (Implementation)
     ↓
-Reviewer (Code Review)
+Reviewer (Code Review) ← Gate 2
     ↓
-QA (Testing)
+Security Engineer (Security Review) ← Gate 3 (NEW)
     ↓
-Documentation Engineer (Release)
+QA (Testing) ← Gate 4
+    ↓
+Documentation Engineer (Release) ← Gate 5
 ```
 
 ---
 
-# Completed Milestones
+# Known Gaps (as of v0.4.0)
 
-✓ AES initial repository (v0.2.0)
-
-✓ Constitution (v0.2.0 → v0.3.0 Active)
-
-✓ Architecture definition
-
-✓ Product Manager Role (v0.3.0 — boundary clarification)
-
-✓ Architect Role
-
-✓ Backend Developer Role
-
-✓ All Contracts defined (PRD, Architecture, Task, Review, Test Report, Release)
-
-✓ All Templates defined (PRD, Architecture, Task)
-
-✓ Feature Workflow (v0.3.0 — with PM Self Review)
-
-✓ First Login Feature Validation (v0.2.0)
-
-✓ Release Engineering Standards (v0.3.0)
-
-✓ Playbooks filled (v0.3.0)
-
-✓ ROADMAP created (v0.3.0)
-
----
-
-# First Validation Summary
-
-Feature
-
-User Login (Email + Password)
-
-Validation Result
-
-Successful
-
-Main Findings (from v0.2.0 validation):
-
-1. PRD Contract required more structure → Addressed in v0.3.0
-2. PM role should not define technical solutions → Addressed in v0.3.0
-3. Workflow needs PM Self Review → Addressed in v0.3.0
-4. Release Engineering should become part of AES → Addressed in v0.3.0
-
----
-
-# Known Gaps (as of v0.3.0)
-
-These are known limitations that should be addressed in future releases:
-
-1. **contracts/review.md** and **contracts/test-report.md** are still stubs — need proper contract definitions.
-2. **Reviewer, QA, Documentation Engineer** roles are referenced in workflows but have no role definition files.
-3. **Rules layer** (Coding Standards, Git Standards, Testing Standards, Security Standards) is referenced but not yet defined.
-4. **Architecture Contract** and **Architecture Template** were not upgraded in v0.3.0 — they were lower priority than PRD improvements.
-5. **v0.3.0 has not been validated** with a real feature yet — this is the immediate next step.
-
----
-
-# Known Constraints
-
-Developer background
-
-HR / Recruiting
-
-Programming experience
-
-Beginner
-
-Requirement
-
-AES should explain engineering concepts clearly.
-
-Avoid unnecessary complexity.
+1. **Tier 3 (Skills)** is designed but not yet implemented — placeholder for v0.5.0+
+2. **Multi-Agent orchestration protocol** (parallel dispatch, merge safety) is not yet defined
+3. **ADR template** and **MEMORY.md** are planned for v0.5.0
+4. **contracts/task.md** and **templates/task.md** are still at v0.1.0
+5. **Bug Fix / Refactor / Hotfix Workflows** are still only playbooks, not formal workflows
+6. **v0.4.0 has not been validated** with a real feature yet
 
 ---
 
@@ -265,9 +193,9 @@ Always evolve AES.
 
 Changes must be:
 
-- justified
-- validated
-- documented
+- justified (references community best practices or validation evidence)
+- validated (tested with real projects)
+- documented (recorded in AES-Change-Log.md)
 
 Every proposal must explain:
 
@@ -285,13 +213,14 @@ Migration
 
 Read in this order:
 
-1. PROJECT_CONTEXT.md
-2. Constitution.md
-3. Architecture.md
-4. ROADMAP.md
-5. Current Role (as assigned)
-6. Current Contract (as assigned)
-7. Current Workflow (as assigned)
+1. AGENTS.md (cross-tool entry point)
+2. PROJECT_CONTEXT.md
+3. .ai/docs/Constitution.md
+4. .ai/docs/Architecture.md
+5. .ai/rules/rule-priority.md
+6. Your assigned role in .ai/roles/
+7. Your assigned contract in .ai/contracts/
+8. .ai/workflows/feature.md
 
 ---
 
@@ -303,13 +232,7 @@ None
 
 # Immediate Next Task
 
-Validate v0.3.0 by running a new feature through the upgraded workflow.
-
-Suggested: a simple feature (e.g. "User Registration" or "Password Reset") to test:
-
-- New PRD Contract compliance
-- PM Self Review gate effectiveness
-- Release contract usage
+Validate v0.4.0 by running a real feature through the complete 10-step workflow with all 6 Quality Gates.
 
 ---
 

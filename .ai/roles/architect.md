@@ -124,6 +124,28 @@ If any item is unchecked, the Architect MUST reject the PRD and return it to the
 
 ---
 
+# Rules
+
+Must comply with (Tier 1 — Always-On):
+
+- rules/security-mandate.md (P0)
+- rules/code-completion-mandate.md (P2)
+- rules/logging-mandate.md (P2)
+- rules/rule-priority.md
+
+Must follow when relevant (Tier 2 — Contextual):
+
+- rules/architecture-rules.md
+- rules/testing-rules.md
+- rules/git-rules.md
+- rules/documentation-rules.md
+
+Must comply with all principles defined in:
+
+- docs/Constitution.md
+
+---
+
 # Success Criteria
 
 Architecture is complete when:

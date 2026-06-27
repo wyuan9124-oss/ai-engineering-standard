@@ -1,6 +1,6 @@
 # Feature Workflow
 
-Version: 0.3.0
+Version: 0.4.0
 
 ---
 
@@ -124,6 +124,10 @@ Output
 
 Source Code
 
+Rules
+
+All Tier 1 Mandates apply. Tier 2 Principles apply contextually.
+
 ---
 
 ## Step 7
@@ -142,9 +146,39 @@ Contract
 
 contracts/review.md
 
+Rules
+
+All Tier 1 Mandates apply. Tier 2 Principles apply contextually.
+
 ---
 
 ## Step 8
+
+Security Review
+
+Role
+
+Security Engineer
+
+Output
+
+Security Review Report
+
+Contract
+
+contracts/review.md (security-focused)
+
+Rules
+
+rules/security-mandate.md (P0 — mandatory compliance)
+
+Gate
+
+Security review is a mandatory gate. No Critical or High findings may remain unresolved. Implementation must return to Developer for fixes if security issues are found.
+
+---
+
+## Step 9
 
 Testing
 
@@ -160,9 +194,13 @@ Contract
 
 contracts/test-report.md
 
+Gate
+
+Testing is a mandatory gate. No Blocker or Critical defects may remain unresolved. QA provides a Go / No-Go / Go with Conditions recommendation.
+
 ---
 
-## Step 9
+## Step 10
 
 Release
 
@@ -172,14 +210,43 @@ Documentation Engineer
 
 Output
 
-Release Note
+Release Note + VERSION + CHANGELOG + Git Tag
 
 Contract
 
 contracts/release.md
+
+Gate
+
+Final Audit Checklist must be fully checked before release is published.
 
 ---
 
 ## End
 
 Feature Completed
+
+---
+
+## Quality Gates Summary
+
+| Gate | Step | Enforced By | Pass Condition |
+|------|:---:|-------------|----------------|
+| PM Self Review | 3 | Product Manager | Handoff Checklist complete |
+| PRD Acceptance | 4 | Architect | PRD Contract compliant |
+| Code Review | 7 | Reviewer | No Critical/Major findings unresolved |
+| Security Review | 8 | Security Engineer | Security Mandate compliant, no Critical/High findings |
+| Testing | 9 | QA | All ACs pass, no Blocker/Critical defects |
+| Final Audit | 10 | Documentation Engineer | All upstream gates passed, artifacts complete |
+
+---
+
+## Rules Integration
+
+All roles must comply with AES Rules according to the three-tier loading system defined in rules/rule-priority.md:
+
+| Tier | Activation | Applies To |
+|------|------------|------------|
+| **Tier 1 (Mandates)** | Always-On — every session | All roles, all steps |
+| **Tier 2 (Principles)** | Contextual — when relevant | Role-specific |
+| **Tier 3 (Skills)** | On-Demand — loaded by path or reference | Future extension |

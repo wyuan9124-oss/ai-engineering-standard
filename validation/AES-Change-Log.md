@@ -4,132 +4,94 @@ This file records every change to AES standards, with evidence and migration imp
 
 ---
 
-## 2026-06 — v0.3.0 Foundation Hardening Release
+## 2026-06 — v0.4.0 Rules & Agent Ecosystem
 
-### Change 1: Constitution Upgraded (Draft → Active)
+### Change 1: Rules Layer Created
 
-**Source:** validation/login-feature-report.md (v0.2.0)
+**Source:** Community research — [awesome-agv](https://github.com/irahardianto/awesome-agv), [agent-framework](https://github.com/corvis-labs/agent-framework), [agent-rules](https://github.com/btakita/agent-rules)
 
-**Why:** The Constitution was marked "Draft" since initialization. The first validation proved the principles work in practice. New principles (Appropriate Detail, Traceability) were identified as necessary.
+**Why:** All AES roles referenced "Rules" (Documentation Rules, Naming Rules, Writing Standards, etc.) but these rules were never defined. The community has converged on multi-tier rule systems that minimize noise while maximizing coverage.
 
 **What Changed:**
-- Status: Draft → Active
-- Added Principle 11 (Appropriate Detail)
-- Added Principle 12 (Traceability)
-- Strengthened Principle 5 (Role Separation — added "flag ambiguity" clause)
-- Strengthened Principle 8 (No Silent Assumptions — added "traceable to source" clause)
-- Strengthened Principle 9 (Continuous Validation — added "no change without evidence")
-- Added change management requirements (Why/Evidence/Risk/Migration Impact)
-- Extended Success Criteria with traceability requirements
+- Created `.ai/rules/` directory with 8 rule files
+- Three-tier loading: Tier 1 Mandates (always-on) + Tier 2 Principles (contextual) + Tier 3 Skills (future)
+- Rule Priority: P0 (Security) through P7 (Brevity) with 4 conflict resolution rules
+- All roles updated to reference specific rule files
 
-**Migration:** No breaking changes. All existing documents remain compatible.
+**Migration:** Roles must now comply with Tier 1 Mandates in every session. Existing projects should read rules/rule-priority.md first.
 
 ---
 
-### Change 2: PRD Contract Rewritten
+### Change 2: Agent Ecosystem (4 New Roles)
 
-**Source:** validation/login-feature-report.md (Issue 1: PRD Contract Too Lightweight)
+**Source:** Community research — [agent-framework](https://github.com/corvis-labs/agent-framework) 5-agent team, [awesome-agv](https://github.com/irahardianto/awesome-agv) 21 agent personas, [ai-sdlc](https://github.com/ai-sdlc-framework/ai-sdlc) Cross-Harness Review
 
-**Why:** The v0.2.0 PRD Contract was a simple numbered list. The Architect spent significant effort identifying missing information during the login-feature validation. Each section needed explicit quality requirements.
+**Why:** AES v0.3.0 Feature Workflow referenced Reviewer, QA, and Documentation Engineer but had no role definition files for them. Community consensus says Security must be an independent role — self-assessment of security is ineffective.
 
 **What Changed:**
-- All 15 sections now have Purpose, Must Include, Must NOT Include, and Format
-- Added Quality Gates (PM Self Review → Architect Review → Stakeholder Approval)
-- Added Handoff Checklist with 15 verification items
-- Added explicit distinction between business rules and architecture decisions
-- Added Section Order requirement
+- Created Reviewer role (v0.4.0) — 6-dimension code review with finding classification
+- Created Security Engineer role (v0.4.0) — Independent security gate, cannot be bypassed
+- Created QA role (v0.4.0) — Testing gate with Go/No-Go recommendation
+- Created Documentation Engineer role (v0.4.0) — Release gate with Final Audit Checklist
+- Backend Developer role upgraded to v0.4.0 with Implementation Checklist
 
-**Migration:** Existing PRDs should be reviewed against the new contract. PRDs that don't include the Handoff Checklist or Quality Gates should be updated before their next Architecture review.
+**Migration:** Feature Workflow now has 10 steps. Security Review (Step 8) is a mandatory gate — no release without SEC approval.
 
 ---
 
-### Change 3: PRD Template Rewritten
+### Change 3: Quality Gates Upgraded
 
-**Source:** validation/login-feature-report.md (Issue 1: PRD Contract Too Lightweight)
+**Source:** [agent-framework](https://github.com/corvis-labs/agent-framework) 3 human-in-the-loop gates, [ai-sdlc](https://github.com/ai-sdlc-framework/ai-sdlc) Definition-of-Ready gate
 
-**Why:** The v0.2.0 PRD Template was missing 7 sections that the upgraded contract requires. PMs following the old template would produce non-compliant PRDs.
+**Why:** AES v0.3.0 had checklists but no enforced gates. A checklist that can be skipped is not a gate.
 
 **What Changed:**
-- Added: Document Information, Functional Requirements, Business Rules, Non-Functional Requirements, Assumptions, Open Questions, Handoff Checklist
-- All sections now use table format for consistency
-- Added field-level guidance (e.g. "Max 5 sentences" for Overview)
+- Feature Workflow: 6 enforced Quality Gates (PM Self Review → PRD Acceptance → Code Review → Security Review → Testing → Final Audit)
+- Each gate has a Pass Condition and an enforcing role
+- Security Review gate: No Critical/High findings may remain unresolved
+- Testing gate: QA provides Go/No-Go/Go with Conditions recommendation
 
-**Migration:** Use the new template for all new PRDs. Existing PRDs should be migrated when they are next revised.
+**Migration:** All features must pass all 6 gates. Gates cannot be skipped or bypassed.
 
 ---
 
-### Change 4: PM Role Boundary Clarification
+### Change 4: Contracts Filled & Upgraded
 
-**Source:** validation/login-feature-report.md (Issue 2: PM Role Boundary Unclear)
+**Source:** Gap analysis — contracts/review.md and contracts/test-report.md were empty stubs since v0.2.0.
 
-**Why:** During the login-feature validation, the PM proposed bcrypt, Argon2, and TLS — all Architecture decisions. The role definition needed explicit boundary rules.
+**Why:** Empty contracts are worse than no contracts — they create the illusion of a standard without any content.
 
 **What Changed:**
-- Added explicit "MUST NOT" list with 7 concrete examples
-- Added "Common Boundary Violations" table with correct alternatives
-- Added "Boundary Rule" for ambiguous cases
-- Added PM Self Review as mandatory gate
-- Added "Architect may reject" clause
+- contracts/review.md: Filled with finding classification, required sections, quality requirements
+- contracts/test-report.md: Filled with AC verification matrix, defect tracking, release recommendation
+- contracts/architecture.md: v0.1.0 → v0.4.0, expanded 10→14 sections, added Quality Gates
+- templates/architecture.md: Rewritten to match upgraded contract
 
-**Migration:** PM agents must now follow the boundary rules. Existing PRDs that contain technical proposals should be revised before Architecture review.
+**Migration:** All new reviews, test reports, and architecture documents must comply with upgraded contracts.
 
 ---
 
-### Change 5: Feature Workflow — PM Self Review Added
+### Change 5: Cross-Tool Compatibility (AGENTS.md)
 
-**Source:** validation/login-feature-report.md (Issue 3: Missing PM Self Review)
+**Source:** AGENTS.md Spec (Linux Foundation), [awesome-agent-conventions](https://github.com/ItamarZand88/awesome-agent-conventions)
 
-**Why:** The v0.2.0 workflow went directly from PRD Creation to Architecture Design. The PM had no opportunity to catch errors before the Architect consumed the PRD.
+**Why:** AES was designed for Claude Code but should work with any AI coding agent. AGENTS.md is the cross-tool standard adopted by 30+ agents.
 
 **What Changed:**
-- Inserted Step 3: PM Self Review (mandatory gate)
-- Renumbered subsequent steps (Architecture Design is now Step 4, etc.)
-- Added explicit gate language and Handoff Checklist reference
+- Created AGENTS.md at project root as thin router
+- Follows AGENTS.md Spec: build commands, code style, project structure, boundaries
+- Points to `.ai/` for detailed standards (progressive disclosure pattern)
 
-**Migration:** All feature work must now include PM Self Review before Architecture handoff. Existing in-progress features should add this step at the next handoff point.
+**Migration:** AI agents should read AGENTS.md first, then follow the pointers to `.ai/`.
 
 ---
 
-### Change 6: Release Engineering Standards Introduced
+## Pre-v0.4.0 Changes
 
-**Source:** validation/login-feature-report.md (Issue 4: No Release Engineering Standards)
+### v0.3.0 — Foundation Hardening (2026-06)
 
-**Why:** AES v0.2.0 had no defined release process. The release contract and playbook were empty stubs.
-
-**What Changed:**
-- Created contracts/release.md with 8 required sections
-- Created playbooks/release.md with step-by-step process
-- Feature Workflow Step 9 now references release contract
-- Defined SemVer policy for AES versioning
-
-**Migration:** All future releases must follow the Release Contract. Past releases are grandfathered.
-
----
-
-### Change 7: Playbooks Filled
-
-**Source:** AES initialization gap — all 6 playbook files existed as empty stubs.
-
-**Why:** Empty files create confusion. AI agents opening an empty playbook don't know whether the file is intentionally empty or corrupted.
-
-**What Changed:**
-- playbooks/new-project.md — complete project initialization guide
-- playbooks/new-feature.md — complete feature development guide
-- playbooks/fix-bug.md — bug fix process with root cause analysis
-- playbooks/code-review.md — review dimensions and steps
-- playbooks/release.md — release execution guide
-- playbooks/learning.md — systematic improvement process
-
-**Migration:** No migration required. Playbooks are guides, not contracts.
-
----
-
-## Pre-v0.3.0 Changes
+See full v0.3.0 entries above. Key changes: Constitution Draft→Active, PRD Contract rewrite, PRD Template upgrade, PM Role boundary clarification, PM Self Review, Release Engineering, Playbooks filled.
 
 ### v0.2.0 — Initial Baseline
 
-**Date:** Initial commit
-
-**What Changed:** AES repository initialized with Constitution, Architecture, Roles, Contracts, Templates, Workflows, and first validation project (login-feature).
-
-**Source:** Original AES design.
+AES repository initialized with Constitution, Architecture, Roles, Contracts, Templates, Workflows, and first validation project (login-feature).

@@ -15,74 +15,74 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
 | v0.1.0 | — | Initial Concept | Superseded |
-| v0.2.0 | — | Engineering Baseline | Current |
-| v0.3.0 | — | Foundation Hardening | **In Progress** |
+| v0.2.0 | — | Engineering Baseline | Superseded |
+| v0.3.0 | 2026-06 | Foundation Hardening | Superseded |
+| v0.4.0 | 2026-06 | Rules & Agent Ecosystem | **Current** |
 
 ---
 
-## v0.3.0 — Foundation Hardening
+## v0.4.0 — Rules & Agent Ecosystem
 
-**Status:** In Progress
+**Status:** Released
 
 **Goals:**
 
-- [x] Upgrade PRD Contract with detailed section requirements
-- [x] Upgrade PRD Template to align with contract
-- [x] Clarify PM Role boundaries (MUST NOT propose technical solutions)
-- [x] Add PM Self Review gate to Feature Workflow
-- [x] Introduce Release Engineering Standards (contract, playbook)
-- [x] Fill empty playbooks with baseline content
-- [x] Upgrade Constitution (Draft → Active, add Appropriate Detail and Traceability principles)
-- [x] Create ROADMAP.md
-- [ ] Validate v0.3.0 with a real feature
+- [x] Create `.ai/rules/` with three-tier rule system (8 rule files)
+- [x] Define Rule Priority mechanism (P0-P7)
+- [x] Tier 1 Mandates: Security, Code Completion, Logging (always-on)
+- [x] Tier 2 Principles: Architecture, Testing, Git, Documentation (contextual)
+- [x] Create Security Engineer role (independent security gate)
+- [x] Create Reviewer role (code review gate)
+- [x] Create QA role (testing gate)
+- [x] Create Documentation Engineer role (release gate)
+- [x] Feature Workflow: 10 steps with 6 enforced Quality Gates
+- [x] Fill contracts/review.md and contracts/test-report.md
+- [x] Upgrade Architecture Contract (v0.1.0 → v0.4.0)
+- [x] Upgrade Architecture Template
+- [x] Upgrade Backend Developer role (v0.1.0 → v0.4.0)
+- [x] Create AGENTS.md for cross-tool compatibility
+- [ ] Validate v0.4.0 with a real feature
+
+**Community Inspiration:**
+- [awesome-agv](https://github.com/irahardianto/awesome-agv): Three-tier rules, Rule Priority, Agent Personas
+- [agent-framework](https://github.com/corvis-labs/agent-framework): Quality Gates, Security Agent, multi-agent orchestration
+- [ai-sdlc](https://github.com/ai-sdlc-framework/ai-sdlc): Decision Engine, Cross-Harness Review
+- [agent-rules](https://github.com/btakita/agent-rules): Rules/Runbooks/Memories distinction
+- AGENTS.md Spec (Linux Foundation): Cross-tool compatibility
 
 ---
 
-## v0.4.0 — Role Ecosystem (Planned)
+## v0.5.0 — Memory & Orchestration (Planned)
 
-**Theme:** Expand the role ecosystem beyond the core three roles.
-
-**Candidate Goals:**
-
-- Formalize Reviewer Role (currently referenced but has no role definition file)
-- Formalize QA Role (currently referenced but has no role definition file)
-- Formalize Documentation Engineer Role (currently referenced but has no role definition file)
-- Define Rules layer (Coding Standards, Git Standards, Testing Standards, Security Standards)
-- Add Frontend Developer Role
-- Add cross-role interaction protocols
-
-**Dependencies:** v0.3.0 validation evidence
-
----
-
-## v0.5.0 — Workflow Ecosystem (Planned)
-
-**Theme:** Expand workflow coverage beyond the Feature workflow.
+**Theme:** Structured memory across sessions and multi-agent coordination.
 
 **Candidate Goals:**
 
-- Bug Fix Workflow (formalize the fix-bug playbook into a workflow)
+- ADR (Architecture Decision Record) template and workflow
+- MEMORY.md structured memory system (one fact per file + frontmatter)
+- Multi-Agent orchestration protocol (parallel dispatch + merge safety)
+- Bug Fix Workflow (formalized from playbook)
 - Refactor Workflow
-- Release Workflow (formalize the release playbook into a workflow)
 - Hotfix Workflow
-- Workflow composition (nested workflows)
+- Cross-model validation protocol
 
-**Dependencies:** v0.4.0 role definitions
+**Dependencies:** v0.4.0 validation evidence
 
 ---
 
-## v0.6.0 — Validation Framework (Planned)
+## v0.6.0 — Automation & Verification (Planned)
 
-**Theme:** Build systematic validation capabilities.
+**Theme:** Move from manual compliance checking to automated enforcement.
 
 **Candidate Goals:**
 
-- Automated contract compliance checking
-- Cross-role handoff validation
-- Model-agnostic output quality assessment
-- Validation report templates
+- Contract JSON Schema definitions for automated compliance checking
+- Cross-Harness Review protocol (two AI models independently verify)
+- Pre-commit hooks for Rules compliance
+- CI integration for Quality Gates
+- Automated artifact traceability checking
 
-**Dependencies:** v0.5.0 workflows
+**Dependencies:** v0.5.0 memory layer, multiple project validations
 
 ---
 
@@ -92,11 +92,12 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 **Criteria:**
 
-- All core roles defined and validated
-- All core workflows defined and validated
+- All core roles defined and validated (PM, Architect, Developer, Reviewer, Security, QA, Doc Engineer)
+- All core workflows defined and validated (Feature, Bug Fix, Refactor, Hotfix, Release)
 - At least 3 complete projects executed with AES
 - Cross-model validation completed (same project run with 2+ different AI models)
 - No major contract changes for 2 consecutive releases
+- Rules layer validated across multiple tech stacks
 
 ---
 
@@ -108,5 +109,6 @@ All roadmap items must align with AES Constitution principles:
 2. **Model Agnostic:** No feature depends on a specific AI model.
 3. **Role Separation:** New roles must not overlap with existing role responsibilities.
 4. **No Silent Assumptions:** All roadmap assumptions must be explicit.
+5. **Community Informed:** All features reference real community best practices from GitHub.
 
 The roadmap is a living document. It evolves with every release based on validation findings.

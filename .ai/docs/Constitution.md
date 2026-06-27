@@ -1,8 +1,8 @@
 # AES Constitution
 
-Version: 0.2.0
+Version: 0.3.0
 
-Status: Draft
+Status: Active
 
 ---
 
@@ -68,6 +68,8 @@ Business decisions, architecture decisions and implementation decisions must be 
 
 A role must never exceed its defined authority.
 
+When a role is uncertain whether a decision falls within its authority, it must explicitly flag the ambiguity rather than silently assume authority.
+
 ---
 
 ## Principle 6 - Model Agnostic
@@ -105,7 +107,7 @@ If information is missing, AI must either:
 - Ask for clarification, or
 - Clearly document all assumptions.
 
-Assumptions must always be visible.
+Assumptions must always be visible and traceable to their source document.
 
 ---
 
@@ -113,9 +115,11 @@ Assumptions must always be visible.
 
 Engineering standards must be validated through real projects.
 
-Every completed project should improve AES.
+Every completed project should produce a validation report that feeds back into AES improvement.
 
 Design without validation is incomplete.
+
+No framework change may be introduced purely based on opinion. Every change requires validation evidence.
 
 ---
 
@@ -126,6 +130,37 @@ Every workflow should be designed so it can eventually be automated.
 Manual execution is the first stage.
 
 Automation is the long-term goal.
+
+---
+
+## Principle 11 - Appropriate Detail
+
+Documents should be detailed enough to remove ambiguity.
+
+Documents should not contain unnecessary implementation decisions.
+
+The right level of detail is determined by:
+
+- The role consuming the document
+- The decisions the document is meant to enable
+- The risk of misinterpretation
+
+When in doubt, prefer more detail over less — but never at the cost of including decisions that belong to a downstream role.
+
+---
+
+## Principle 12 - Traceability
+
+Every requirement, decision, and assumption must be traceable to its origin.
+
+Traceability means:
+
+- Requirements trace back to business goals
+- Architecture decisions trace back to requirements
+- Implementation tasks trace back to architecture decisions
+- Assumptions are explicitly linked to the document that introduced them
+
+This enables impact analysis when requirements change.
 
 ---
 
@@ -181,6 +216,13 @@ Changes to AES should follow these principles.
 - Validate changes through real projects.
 - Record major architectural decisions.
 
+Every proposed change must include:
+
+- **Why** — the problem being solved
+- **Evidence** — validation data supporting the change
+- **Risk** — what could go wrong
+- **Migration Impact** — what existing documents or processes are affected
+
 ---
 
 # Quality Objectives
@@ -192,6 +234,7 @@ AES aims to provide:
 - Model independence
 - High maintainability
 - Continuous improvement
+- Full traceability from requirement to release
 
 ---
 
@@ -203,6 +246,8 @@ AES is successful when:
 - Every workflow can be executed consistently.
 - Engineering standards evolve through validation.
 - Projects become easier to develop over time.
+- Every requirement can be traced to its implementation.
+- Every assumption is documented and reviewable.
 
 ---
 

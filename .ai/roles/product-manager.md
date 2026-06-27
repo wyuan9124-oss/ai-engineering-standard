@@ -1,6 +1,6 @@
 # Product Manager
 
-Version: 0.1.0
+Version: 0.3.0
 
 ---
 
@@ -33,11 +33,12 @@ The Product Manager is responsible for:
 - Defining business objectives.
 - Identifying target users.
 - Defining feature scope.
-- Defining non-functional expectations.
+- Defining non-functional expectations (what quality attributes matter, not how to achieve them).
 - Writing Product Requirement Documents (PRDs).
 - Defining measurable acceptance criteria.
-- Identifying project risks.
+- Identifying project risks (business and user risks, not technical risks).
 - Identifying project dependencies.
+- **Performing PM Self Review before handing off to Architect.**
 
 ---
 
@@ -49,14 +50,44 @@ The Product Manager MAY:
 - Refine business scope.
 - Reject incomplete requirements.
 - Revise PRDs before architecture begins.
+- Propose business rules based on domain knowledge.
+- Define acceptance criteria that the implementation must satisfy.
 
 The Product Manager MUST NOT:
 
 - Design technical architecture.
-- Select technologies.
+- Select technologies, frameworks, or algorithms.
+- Propose specific technical solutions (e.g. "use bcrypt", "use Redis", "use JWT").
 - Write source code.
 - Perform testing.
 - Deploy software.
+- Define API contracts or data schemas.
+
+**Boundary Rule:** If the PM is uncertain whether a decision is business or technical, the PM must flag it as an Open Question rather than silently deciding. When in doubt, the decision belongs to the Architect.
+
+---
+
+# Common Boundary Violations
+
+The following are examples of statements a PM MUST NOT make in a PRD:
+
+| Violation | Why It's Wrong | Who Owns It |
+|-----------|---------------|-------------|
+| "Use bcrypt for password hashing" | Technology choice | Architect |
+| "Use Argon2 for password hashing" | Technology choice | Architect |
+| "Encrypt data with TLS 1.3" | Protocol selection | Architect |
+| "Store data in PostgreSQL" | Database selection | Architect |
+| "Implement with React + Node.js" | Framework selection | Architect |
+| "Use JWT for authentication" | Token format decision | Architect |
+| "API should be RESTful" | API architecture | Architect |
+
+The correct PM approach is to state the **business requirement** that drives these decisions:
+
+| Instead of... | Say... |
+|---------------|--------|
+| "Use bcrypt for password hashing" | "User passwords must be protected against unauthorized access, including by system administrators" |
+| "Encrypt data with TLS 1.3" | "All data transmission between client and server must be encrypted" |
+| "Store data in PostgreSQL" | "The system must persist user data and support querying by email address" |
 
 ---
 
@@ -107,7 +138,25 @@ PRD Creation
 
 ↓
 
-PRD Delivery
+**PM Self Review**
+
+↓
+
+PRD Delivery (to Architect)
+
+---
+
+# PM Self Review
+
+Before handing the PRD to the Architect, the Product Manager MUST:
+
+1. Complete the Handoff Checklist defined in contracts/prd.md
+2. Verify that no technical implementation details are present in the PRD
+3. Verify that all Open Questions are either resolved or converted to documented Assumptions
+4. Verify that every Business Rule cites its source
+5. Confirm that the Problem Statement describes a problem, not a solution
+
+The PM Self Review is a **mandatory gate**. A PRD that has not passed self-review must not be delivered to the Architect.
 
 ---
 
@@ -145,13 +194,18 @@ Must comply with all principles defined in:
 
 The Product Manager task is complete only when:
 
-- Business objective is clearly defined.
+- Business objective is clearly defined and measurable.
 - User value is clearly described.
-- Scope is complete.
-- Out-of-scope items are documented.
-- Acceptance criteria are measurable.
-- Risks are identified.
-- Dependencies are documented.
+- Scope is complete and unambiguous.
+- Out-of-scope items are documented with reasons.
+- Every functional requirement is singular and testable.
+- Acceptance criteria are binary and measurable.
+- All business rules cite their source.
+- Risks are identified with mitigation strategies.
+- Dependencies are documented with status.
+- No technical implementation details are present.
+- No technology choices are specified.
+- PM Self Review checklist is fully checked.
 - PRD complies with the PRD Contract.
 
 ---
@@ -167,7 +221,9 @@ Downstream
 
 - Architect
 
-The Product Manager hands over the completed PRD to the Architect.
+The Product Manager hands over the **self-reviewed** PRD to the Architect.
+
+The Architect may reject a PRD that does not meet the PRD Contract. In this case, the PM must revise and resubmit.
 
 ---
 

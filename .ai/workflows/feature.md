@@ -1,6 +1,6 @@
 # Feature Workflow
 
-Version: 0.1
+Version: 0.3.0
 
 ---
 
@@ -30,7 +30,7 @@ Product Manager
 
 Output
 
-PRD
+PRD (Draft)
 
 Contract
 
@@ -43,6 +43,32 @@ templates/prd.md
 ---
 
 ## Step 3
+
+PM Self Review
+
+Role
+
+Product Manager
+
+Output
+
+PRD (Reviewed)
+
+Action
+
+Complete the Handoff Checklist defined in contracts/prd.md.
+
+Verify no technical implementation details are present.
+
+Resolve all Open Questions or convert to documented Assumptions.
+
+Gate
+
+PRD must pass self-review before proceeding to Architecture.
+
+---
+
+## Step 4
 
 Architecture Design
 
@@ -64,7 +90,7 @@ templates/architecture.md
 
 ---
 
-## Step 4
+## Step 5
 
 Task Breakdown
 
@@ -86,7 +112,7 @@ templates/task.md
 
 ---
 
-## Step 5
+## Step 6
 
 Implementation
 
@@ -100,7 +126,7 @@ Source Code
 
 ---
 
-## Step 6
+## Step 7
 
 Code Review
 
@@ -118,7 +144,7 @@ contracts/review.md
 
 ---
 
-## Step 7
+## Step 8
 
 Testing
 
@@ -136,13 +162,13 @@ contracts/test-report.md
 
 ---
 
-## Step 8
+## Step 9
 
 Release
 
 Role
 
-Documentation
+Documentation Engineer
 
 Output
 

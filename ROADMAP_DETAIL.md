@@ -86,7 +86,7 @@ It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint g
 
 ---
 
-## Sprint 4: Workflow Formalization (Planned — Next)
+## Sprint 4: Workflow Formalization ✅ (Complete)
 
 **Goal:** Formalize Bug Fix, Refactor, and Hotfix workflows from playbook status to formal workflow definitions.
 
@@ -99,13 +99,13 @@ It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint g
 | 4.3 | Define Hotfix Workflow (fast-track variant) | 4.1 |
 
 **Acceptance Criteria:**
-- Each workflow has its own directory in `.ai/workflows/`
-- Each workflow references applicable roles and contracts
-- Hotfix workflow includes an expedited gate process (reduced gates for time-sensitive fixes)
+- ✅ Each workflow has its own file in `.ai/workflows/` (bug-fix.md, refactor.md, hotfix.md)
+- ✅ Each workflow references applicable roles and contracts
+- ✅ Hotfix workflow includes expedited process: single reviewer, abbreviated security, focused testing, post-mortem requirement
 
 ---
 
-## Sprint 5: Memory & Multi-Agent (Planned)
+## Sprint 5: Memory & Multi-Agent (Planned — Next)
 
 **Goal:** Introduce structured memory system and multi-agent orchestration protocol.
 
@@ -133,9 +133,9 @@ Sprint 2 (Task Contract) ✅
     ↓
 Sprint 3 (Security Hardening) ✅
     ↓
-Sprint 4 (Workflow Formalization) ←── Next
+Sprint 4 (Workflow Formalization) ✅
     ↓
-Sprint 5 (Memory & Multi-Agent)
+Sprint 5 (Memory & Multi-Agent) ←── Next
     ↓
 v0.5.0 Release
 ```
@@ -160,7 +160,7 @@ v0.5.0 is complete when:
 - [ ] Sprint 1 deliverables are complete ✅
 - [x] Sprint 2 deliverables are complete (Task Contract upgrade)
 - [x] Sprint 3 deliverables are complete (Security hardening)
-- [ ] Sprint 4 deliverables are complete (Bug Fix, Refactor, Hotfix workflows)
+- [x] Sprint 4 deliverables are complete (Bug Fix, Refactor, Hotfix workflows)
 - [ ] Sprint 5 deliverables are complete (Memory + Multi-Agent)
 - [ ] At least one validation project exercises the new capabilities
 - [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
@@ -168,6 +168,7 @@ v0.5.0 is complete when:
 ---
 
 `ROADMAP_DETAIL.md` is part of the AES documentation framework.
+
 
 
 

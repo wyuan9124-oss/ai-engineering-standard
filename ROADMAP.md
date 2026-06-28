@@ -67,9 +67,9 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Structured logging verification — added to Developer Implementation Checklist
 - MEMORY.md structured memory system (one fact per file + frontmatter)
 - Multi-Agent orchestration protocol (parallel dispatch + merge safety)
-- Bug Fix Workflow (formalized from playbook)
-- Refactor Workflow
-- Hotfix Workflow
+- [x] Bug Fix Workflow (.ai/workflows/bug-fix.md) — 9 steps, 5 gates, formalized from playbook
+- [x] Refactor Workflow (.ai/workflows/refactor.md) — 7 steps, 4 gates
+- [x] Hotfix Workflow (.ai/workflows/hotfix.md) — expedited, 7 steps, 6 gates, Critical-only
 - Cross-model validation protocol
 
 **Dependencies:** v0.4.0 validation evidence

@@ -1,7 +1,7 @@
 # AI HANDOFF
 
-Version: v0.6.0
-Status: Automation & Verification Release
+Version: v0.7.0
+Status: Skills & Production Bridge Release
 
 ---
 
@@ -37,24 +37,58 @@ AES is an engineering standard.
 
 Current Release
 
-v0.6.0
+v0.7.0
 
 Previous Release
 
-v0.5.0
+v0.6.0
 
 Next Release
 
-v0.7.0
+v0.8.0
 
 Release Theme
 
-Automation & Verification — in progress.
+Skills & Production Bridge — released.
 
 ---
 
 
 
+
+# What Changed in v0.7.0
+
+## Tier 3 Skills System (NEW)
+
+- .ai/skills/ directory with 3 Skills (project-bootstrap, nodejs-backend, validation-runner)
+- Skill format: YAML frontmatter + body (Overview, When to Use, Prerequisites, Steps, Rules, Output)
+- rule-priority.md updated with Tier 3 section (format, loading mechanism, priority vs Tier 1/2)
+
+## Contract Alignment
+
+- contracts/review.md upgraded v0.4.0 → v0.5.0 (5 sections, Purpose/Must Include/Must NOT Include, Quality Gates)
+- contracts/test-report.md upgraded v0.4.0 → v0.5.0 (8 sections, Purpose/Must Include/Must NOT Include, Quality Gates)
+- All 6 core contracts now unified at v0.5.0+ format
+
+## Cross-Model Validation Execution
+
+- Scenario 1 executed with real API call (Qwen-Max via 百炼 DashScope)
+- Compared with Codex (DeepSeek) on identical input
+- All 5 comparison criteria passed. AES confirmed model-agnostic.
+
+## Workflow Validations (3 new)
+
+- Refactor Workflow: 7 steps validated (proposal → review → code review → testing → release)
+- Hotfix Workflow: 7 expedited steps validated (Critical null body crash → fix → single reviewer → emergency release)
+- Release Workflow: Release Contract 8 sections + Final Audit + git tag validated
+- All 5 core AES workflows now validated end-to-end
+
+## Third Validation Project
+
+- Notes API: complete CRUD REST API built through full Feature Workflow
+- 9/9 tests passing
+- Git tag: notes-api-v1.0.0
+- Reached v1.0.0 project count criterion (3 projects)
 # What Changed in v0.6.0
 
 ## Contract JSON Schema (NEW)
@@ -289,11 +323,12 @@ None
 
 # Immediate Next Task
 
-Populate Tier 3 Skills. Plan validation project for v0.6.0.
+Release v0.8.0. Begin multi-tech-stack validation. Reach v1.0.0.
 
 ---
 
 # Handoff Complete
+
 
 
 

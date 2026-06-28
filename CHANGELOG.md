@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.7.0 — Skills & Production Bridge
+
+### Added
+
+- **Tier 3 Skills System** — `.ai/skills/` with 3 Skills: project-bootstrap, nodejs-backend, validation-runner. rule-priority.md updated with Skill format, loading mechanism, and priority.
+- **Cross-Model Validation Execution** — Scenario 1 executed: DeepSeek (Codex) vs Qwen-Max (百炼 API). Both structurally compliant. Zero decision conflicts.
+- **Third Validation Project** — sandbox/notes-api/ (CRUD API, 9/9 tests, 10-step Feature Workflow complete)
+- **Refactor Workflow Validation** — sandbox/notes-api-refactor/ (7 steps: proposal → review → implementation → testing → release)
+- **Hotfix Workflow Validation** — sandbox/notes-api-refactor/hotfix/ (7 expedited steps: Critical bug → fix → single reviewer → emergency release)
+- **Release Workflow Validation** — sandbox/notes-api/release-workflow/ (Release Contract 8 sections, Final Audit, git tag notes-api-v1.0.0)
+
+### Changed
+
+- **contracts/review.md** — upgraded v0.4.0 → v0.5.0 with section-level Purpose, Must Include/Must NOT Include, Quality Gates
+- **contracts/test-report.md** — upgraded v0.4.0 → v0.5.0 with 8 sections aligned to PRD format, Section Order enforcement
+- **ROADMAP.md** — v0.6.0 marked Superseded, v0.7.0 added, all sprint goals tracked with checkboxes
+- **ROADMAP_DETAIL.md** — v0.7.0 sprint plan added (4 sprints)
+- **VERSION** — 0.6.0 → 0.7.0
+
+### Fixed
+
+- AI model identity corrected (Codex runs on DeepSeek, not GPT-5) — Cross-Model Validation results recontextualized
+- Notes API null body crash (BUG-001, Critical) — body validation middleware added in hotfix
+
+---
+
 ## v0.6.0 — Automation & Verification
 
 ### Added

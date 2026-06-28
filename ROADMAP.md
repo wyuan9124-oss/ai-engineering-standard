@@ -19,8 +19,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | v0.3.0 | 2026-06 | Foundation Hardening | Superseded |
 | v0.4.0 | 2026-06 | Rules & Agent Ecosystem | Superseded |
 | v0.5.0 | 2026-06 | Memory & Orchestration Foundation | Superseded |
-| v0.6.0 | 2026-06 | Automation & Verification | **Current** |
-| v0.7.0 | 2026-06 | Skills & Production Bridge | Active |
+| v0.6.0 | 2026-06 | Automation & Verification | Superseded |
+| v0.7.0 | 2026-06 | Skills & Production Bridge | **Current** |
 
 ---
 
@@ -103,7 +103,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 **Theme:** Populate Tier 3 Skills, align remaining contracts, and reach v1.0.0 readiness.
 
-**Status:** Active Development
+**Status:** Released
 
 **Sprint Goals:**
 
@@ -140,4 +140,5 @@ All roadmap items must align with AES Constitution principles:
 5. **Community Informed:** All features reference real community best practices from GitHub.
 
 The roadmap is a living document. It evolves with every release based on validation findings.
+
 

@@ -20,3 +20,4 @@ venv/
 # Environment
 .env
 .env.locals
+node_modules/

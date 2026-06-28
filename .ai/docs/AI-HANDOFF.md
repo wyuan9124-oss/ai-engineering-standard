@@ -49,7 +49,7 @@ v0.6.0
 
 Release Theme
 
-Memory & Orchestration Foundation — in progress.
+Memory & Orchestration Foundation — released.
 
 ---
 
@@ -262,10 +262,11 @@ None
 
 # Immediate Next Task
 
-Validate v0.5.0 by running a real feature that exercises the ADR system and upgraded workflows.
+Begin v0.6.0 planning (Automation & Verification). Validate v0.5.0 with a multi-model project to exercise Cross-Model Validation Protocol.
 
 ---
 
 # Handoff Complete
+
 
 

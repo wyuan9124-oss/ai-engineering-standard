@@ -55,6 +55,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 ## v0.5.0 — Memory & Orchestration Foundation
 
+**Status:** Released
+
 **Theme:** Structured memory across sessions and multi-agent coordination.
 
 **Candidate Goals:**

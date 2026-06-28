@@ -1,21 +1,39 @@
+# Changelog
+
 ## v0.5.0 — Memory & Orchestration Foundation
 
 ### Added
 
-- **ADR System** — .ai/docs/DECISIONS.md + DECISIONS.md with template, index, and 7 past ADR entries (ADR-0001 through ADR-0007)
+- **ADR System** — `.ai/docs/DECISIONS.md` + `DECISIONS.md` with template, index, and 7 past ADR entries (ADR-0001 through ADR-0007)
 - **RELEASE_STRATEGY.md** — formalized release process document: version numbering, release cadence, step-by-step process, checklist
 - **ROADMAP_DETAIL.md** — sprint-level roadmap for v0.5.0 with 5 sprints, dependency map, risk register, and release criteria
+- **Task Contract v0.5.0** — contracts/task.md upgraded (v0.1.0 → v0.5.0) with 14 required sections, Must Include/Must NOT Include rules, Implementation Checklist, Handoff Checklist, and Quality Gates
+- **Task Template v0.5.0** — templates/task.md rewritten to align with upgraded contract
+- **Cross-Feature Security Review** — new section in Security Engineer role for reviewing security capabilities across features (P0 validation finding)
+- **Structured Logging Verification** — added to Developer Implementation Checklist and Task Contract (P1 validation finding)
+- **Bug Fix Workflow** — `.ai/workflows/bug-fix.md` with 9 steps, 5 Quality Gates, severity-based gate criteria
+- **Refactor Workflow** — `.ai/workflows/refactor.md` with 7 steps, 4 Quality Gates, strict no-behavior-change enforcement
+- **Hotfix Workflow** — `.ai/workflows/hotfix.md` with expedited 7-step process, single reviewer, abbreviated security, 24h post-mortem requirement
+- **MEMORY.md** — structured memory system with YAML frontmatter, 6 fact types, directory structure, lifecycle, and AI agent workflow
+- **Multi-Agent Orchestration Protocol** — `.ai/docs/orchestration.md` with dispatch rules, conflict detection, merge strategy, and safety rules
+- **Cross-Model Validation Protocol** — `.ai/docs/cross-model-validation.md` with 2 validation scenarios, comparison criteria, and report format
+- **Structured Logger** — created for password-reset project as part of validation (sandbox/password-reset/backend/src/logger.ts)
 
 ### Changed
 
-- **ROADMAP.md** — v0.4.0 validation marked complete, v0.5.0 promoted to Current status
+- **ROADMAP.md** — v0.4.0 validation marked complete, v0.5.0 promoted to Current status, all candidate goals tracked with checkboxes
 - **VERSION** — 0.4.0 → 0.5.0
+- **Feature Workflow Step 5** — updated to reference Task Contract v0.5.0 with Handoff Checklist and dependency ordering requirements
+- **Security Engineer Role** — added Cross-Feature Security Review section and 2 new gate checklist items
+- **Backend Developer Role** — added structured logging check to Implementation Checklist
 
 ### Fixed
 
 - ROADMAP.md missing v0.4.0 validation checkbox (was unchecked despite completed Password Reset validation)
+- console.log in ConsoleEmailService (SEC-002) — replaced with structured logger in validation project
+- Duplicate console.log check in Task Contract Implementation Checklist (merged into single detailed line)
 
----# Changelog
+---
 
 ## v0.4.0 — Rules & Agent Ecosystem
 
@@ -100,4 +118,5 @@ v0.4.0 integrates patterns from 5 GitHub community projects:
 ### Notes
 
 Initial engineering baseline established after the first end-to-end validation of AES.
+
 

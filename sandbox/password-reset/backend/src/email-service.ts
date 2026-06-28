@@ -1,16 +1,17 @@
 // ============================================================
-// TASK-PR03: EmailService
+// TASK-CLF-001: EmailService
 // Abstract interface for email delivery + Console implementation.
-// Enables future production implementations (SMTP, SendGrid, etc.)
-// without changing the route handlers.
+// Uses structured logger (Logger) instead of console.log.
 // Source: ARCH §5.2, §8 (NFR-P001)
 // ============================================================
+
+import { Logger } from "./logger";
 
 /**
  * Abstract interface for sending password reset emails.
  *
  * Implementations:
- * - ConsoleEmailService: Logs to console (development/testing).
+ * - ConsoleEmailService: Logs to structured logger (development/testing).
  * - SmtpEmailService: Sends via SMTP (future production).
  * - SendGridEmailService: Sends via SendGrid API (future production).
  */
@@ -27,7 +28,7 @@ export interface EmailService {
 /**
  * Console-based email service for development and testing.
  *
- * Logs the reset link to the console instead of sending an actual email.
+ * Logs the reset link via the structured logger instead of sending an actual email.
  * This enables end-to-end testing without an external email provider.
  *
  * ## Production Note:
@@ -35,8 +36,14 @@ export interface EmailService {
  * The EmailService interface ensures no route handler changes are needed.
  */
 export class ConsoleEmailService implements EmailService {
+  private logger: Logger;
+
+  constructor(logger?: Logger) {
+    this.logger = logger ?? new Logger("email-service");
+  }
+
   /**
-   * Log the password reset link to the console.
+   * Log the password reset link via the structured logger.
    *
    * The reset URL follows the format:
    * `http://localhost:3000/reset-password?token={token}`
@@ -46,13 +53,10 @@ export class ConsoleEmailService implements EmailService {
   async sendResetEmail(email: string, token: string): Promise<void> {
     const resetUrl = `http://localhost:3000/reset-password?token=${token}`;
 
-    console.log("=" .repeat(60));
-    console.log("[EMAIL] Password Reset");
-    console.log(`  To:       ${email}`);
-    console.log(`  Token:    ${token}`);
-    console.log(`  Reset URL: ${resetUrl}`);
-    console.log(`  Expires:  60 minutes`);
-    console.log("=" .repeat(60));
+    this.logger.info("Password reset email", {
+      operation: "email.sendResetEmail",
+      message: `Password reset email sent to ${email}. Token: ${token.substring(0, 8)}... Reset URL: ${resetUrl}`,
+    });
   }
 }
 

@@ -88,7 +88,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 **Candidate Goals:**
 
 - [x] Contract JSON Schema definitions — .ai/schemas/prd.json, task.json, architecture.json
-- Cross-Harness Review protocol (two AI models independently verify)
+- [x] Cross-Harness Review protocol — .ai/docs/cross-harness-review.md (model selection, execution flow, verdict rules)
 - Pre-commit hooks for Rules compliance
 - CI integration for Quality Gates
 - Automated artifact traceability checking

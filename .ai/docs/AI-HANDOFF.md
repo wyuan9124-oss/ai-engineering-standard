@@ -59,6 +59,16 @@ Automation & Verification — in progress.
 
 ## Contract JSON Schema (NEW)
 
+
+## Cross-Harness Review (Sprint 2 — NEW)
+
+Created Cross-Harness Review protocol (.ai/docs/cross-harness-review.md):
+- Two AI models independently review the same code
+- Results compared: high-confidence (both agree) vs medium-confidence (one model)
+- Verdict rules for all 6 approval combinations
+- Integrated as optional enhancement to Feature Workflow Step 7
+- Model selection guidance (International/Domestic pairs)
+- Report format for merged findings
 Created machine-readable JSON Schema definitions for the 3 core contracts:
 
 - .ai/schemas/prd.json — PRD Contract schema (15 sections, field types, must-not-include rules)
@@ -284,6 +294,7 @@ Define Cross-Harness Review protocol and execute with 2+ AI models. Populate Tie
 ---
 
 # Handoff Complete
+
 
 
 

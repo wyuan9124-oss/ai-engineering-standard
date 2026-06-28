@@ -173,3 +173,84 @@ v0.5.0 is complete when:
 
 
 
+
+---
+
+# v0.6.0 — Automation & Verification
+
+| Field | Value |
+|-------|-------|
+| Theme | Move from manual compliance checking to automated enforcement |
+| Type | MINOR |
+| Status | In Progress |
+| Dependencies | v0.5.0 memory layer ✅ |
+
+---
+
+# Sprint Plan
+
+## Sprint 1: Contract JSON Schema ✅ (Complete)
+
+**Goal:** Create machine-readable JSON Schema definitions for core contracts.
+
+| ID | Goal | Status |
+|----|------|--------|
+| 1.1 | Create PRD JSON Schema (15 sections) | ✅ Complete |
+| 1.2 | Create Task JSON Schema (14 sections) | ✅ Complete |
+| 1.3 | Create Architecture JSON Schema (14 sections) | ✅ Complete |
+
+**Acceptance Criteria:**
+- ✅ Each schema defines required sections, field types, allowed values, must-not-include patterns
+- ✅ Schemas are in `.ai/schemas/` directory
+- ✅ AI agents can use schemas for automated compliance checking
+
+---
+
+## Sprint 2: Cross-Harness Review ✅ (Complete)
+
+**Goal:** Define protocol for two AI models to independently review the same code.
+
+| ID | Goal | Status |
+|----|------|--------|
+| 2.1 | Define Cross-Harness Review protocol | ✅ Complete |
+| 2.2 | Update Reviewer role to reference cross-harness | ✅ Complete |
+
+**Acceptance Criteria:**
+- ✅ Protocol defines model selection, execution flow, comparison criteria, verdict rules
+- ✅ Report format for merged findings defined
+- ✅ Integrated as optional enhancement to Feature Workflow Step 7
+
+---
+
+## Sprint 3: Pre-commit Hooks (Planned)
+
+**Goal:** Implement pre-commit hooks for basic Rules compliance.
+
+**Candidate Goals:**
+- Pre-commit hook for contract compliance validation
+- Pre-commit hook for secret scanning
+- Pre-commit hook for linting/formatting
+
+---
+
+## Sprint 4: CI Integration (Planned)
+
+**Goal:** Design CI integration for automated Quality Gates.
+
+**Candidate Goals:**
+- CI pipeline template for AES projects
+- Automated gate execution in CI
+- Validation report generation
+
+---
+
+# Release Criteria
+
+v0.6.0 is complete when:
+
+- [x] Sprint 1 deliverables are complete ✅
+- [x] Sprint 2 deliverables are complete ✅
+- [ ] Sprint 3 deliverables are complete (Pre-commit hooks)
+- [ ] Sprint 4 deliverables are complete (CI integration)
+- [ ] At least one validation project exercises JSON Schema validation
+- [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled

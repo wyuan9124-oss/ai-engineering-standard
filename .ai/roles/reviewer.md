@@ -173,6 +173,7 @@ Inspired by:
 - [awesome-agv code-review skill](https://github.com/irahardianto/awesome-agv)
 - [agent-framework](https://github.com/corvis-labs/agent-framework) Review phase
 - [playbooks/code-review.md](.ai/playbooks/code-review.md)
+- [.ai/docs/cross-harness-review.md](.ai/docs/cross-harness-review.md) — Optional: two-model independent review for high-risk features
 
 ---
 

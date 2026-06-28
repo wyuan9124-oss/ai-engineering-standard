@@ -77,8 +77,45 @@ If the correct priority application is unclear:
 
 ---
 
+
+---
+
+# Tier 3: Skills (On-Demand)
+
+Tier 3 Skills are technology-specific or task-specific rule sets loaded by path or reference. Unlike Tier 1 (always-on) and Tier 2 (contextual), Skills are loaded explicitly when needed.
+
+## Skill Format
+
+Each Skill is a Markdown file in `.ai/skills/` with:
+
+- **YAML frontmatter** — id, name, version, tier, tags, description
+- **Body content** — Overview, When to Use, Prerequisites, Steps, Rules, Output
+
+## Loading Mechanism
+
+An AI agent loads a Skill when:
+
+1. **Explicit reference:** User or workflow references a Skill by name or path
+2. **Tag match:** The current task\'s technology or domain matches a Skill\'s tags
+3. **Workflow step:** A workflow step specifies a Skill to load
+
+## Priority
+
+Tier 3 Skills have the same priority as Tier 2 Principles (P3-P7). They do not override Tier 1 Mandates (P0-P2).
+
+## Available Skills
+
+See `.ai/skills/` directory. Current Skills:
+
+| ID | Name | Tags | Description |
+|:--:|------|------|-------------|
+| SKILL-001 | project-bootstrap | setup, project, new-project | Bootstrap a new AES project |
+| SKILL-002 | nodejs-backend | nodejs, typescript, backend | Node.js/TypeScript backend rules |
+| SKILL-003 | validation-runner | validation, testing, compliance | Run validation checks and generate reports |
+
 # References
 
 - AES Constitution Principle 5 (Role Separation): Rules apply uniformly across all roles.
 - AES Constitution Principle 8 (No Silent Assumptions): Rule conflicts must be made explicit, not silently resolved.
 - Inspired by [awesome-agv](https://github.com/irahardianto/awesome-agv) rule priority system.
+

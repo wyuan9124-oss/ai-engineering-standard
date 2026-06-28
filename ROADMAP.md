@@ -20,6 +20,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | v0.4.0 | 2026-06 | Rules & Agent Ecosystem | Superseded |
 | v0.5.0 | 2026-06 | Memory & Orchestration Foundation | Superseded |
 | v0.6.0 | 2026-06 | Automation & Verification | **Current** |
+| v0.7.0 | 2026-06 | Skills & Production Bridge | Active |
 
 ---
 
@@ -94,6 +95,22 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Automated artifact traceability checking — scripts/validate-contract.ps1 (reusable validation script) + validation report (sandbox/schema-validation/)
 
 **Dependencies:** v0.5.0 memory layer, multiple project validations
+
+---
+
+
+## v0.7.0 — Skills & Production Bridge
+
+**Theme:** Populate Tier 3 Skills, align remaining contracts, and reach v1.0.0 readiness.
+
+**Status:** Active Development
+
+**Sprint Goals:**
+
+- [x] Tier 3 Skills System — .ai/skills/ with 3 Skills (project-bootstrap, nodejs-backend, validation-runner), rule-priority.md updated
+- [ ] Contract Alignment — upgrade review.md and test-report.md to v0.5.0+
+- [ ] Cross-Model Validation Execution — run protocol with 2+ AI models
+- [ ] Third Validation Project — reach v1.0.0 project count requirement
 
 ---
 

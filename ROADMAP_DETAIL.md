@@ -257,3 +257,62 @@ v0.6.0 is complete when:
 
 
 
+
+---
+
+# v0.7.0 — Skills & Production Bridge
+
+| Field | Value |
+|-------|-------|
+| Theme | Populate Tier 3 Skills, align remaining contracts, reach v1.0.0 readiness |
+| Type | MINOR |
+| Status | Active Development |
+| Dependencies | v0.6.0 automation layer ✅ |
+
+---
+
+# Sprint Plan
+
+## Sprint 1: Tier 3 Skills System ✅ (Complete)
+
+**Goal:** Define Skill format and create first Skills.
+
+| ID | Goal | Status |
+|----|------|--------|
+| 1.1 | Define Skill format (frontmatter + body structure) | ✅ Complete |
+| 1.2 | Create SKILL-001 (project-bootstrap) | ✅ Complete |
+| 1.3 | Create SKILL-002 (nodejs-backend) | ✅ Complete |
+| 1.4 | Create SKILL-003 (validation-runner) | ✅ Complete |
+| 1.5 | Update rule-priority.md with Tier 3 Skills section | ✅ Complete |
+
+**Acceptance Criteria:**
+- ✅ 3 Skills created in `.ai/skills/` with frontmatter and body content
+- ✅ rule-priority.md references Tier 3 Skills with format, loading mechanism, and priority
+
+## Sprint 2: Contract Alignment (Planned)
+
+**Goal:** Upgrade remaining contracts to v0.5.0+ format.
+
+| ID | Goal |
+|----|------|
+| 2.1 | Upgrade contracts/review.md to v0.5.0 |
+| 2.2 | Upgrade contracts/test-report.md to v0.5.0 |
+
+## Sprint 3: Cross-Model Validation Execution (Planned)
+
+**Goal:** Execute Cross-Model Validation Protocol with 2+ AI models.
+
+| ID | Goal |
+|----|------|
+| 3.1 | Run Cross-Model Validation Protocol with 2 different AI models |
+| 3.2 | Document results in validation report |
+
+## Sprint 4: Third Validation Project (Planned)
+
+**Goal:** Build a complete project with AES to reach v1.0.0 project count requirement.
+
+| ID | Goal |
+|----|------|
+| 4.1 | Select and scope a real project |
+| 4.2 | Run full Feature Workflow end-to-end |
+| 4.3 | Document validation results |

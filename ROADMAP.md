@@ -63,6 +63,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] RELEASE_STRATEGY.md — formalized release process document created
 - [x] ROADMAP_DETAIL.md — detailed sprint-level roadmap created
 - [x] Task Contract upgrade — contracts/task.md (v0.1.0 → v0.5.0), templates/task.md aligned
+- [x] Cross-Feature Security Check — added to Security Engineer role (Responsibilities, Gate checklist, dedicated section)
+- [x] Structured logging verification — added to Developer Implementation Checklist
 - MEMORY.md structured memory system (one fact per file + frontmatter)
 - Multi-Agent orchestration protocol (parallel dispatch + merge safety)
 - Bug Fix Workflow (formalized from playbook)

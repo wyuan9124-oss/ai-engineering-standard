@@ -34,6 +34,33 @@ The Security Engineer is an **independent reviewer** — security cannot be self
 - Validate input sanitization and output encoding.
 - Check secret management (no secrets in code, logs, or config).
 - Review error handling for information disclosure risks.
+- Review existing feature implementations for reusable security capabilities that should be applied to the current feature (cross-feature security check).
+
+---
+
+
+---
+
+# Cross-Feature Security Review
+
+The Security Engineer MUST review security-relevant code from existing features that share a domain with the current feature. This check exists because security capabilities (rate limiting, session management, audit logging, input sanitization) are often implemented per-feature without considering reuse.
+
+## What to Check
+
+For every security-relevant capability in existing features, verify:
+
+- [ ] Should this capability be applied to the current feature? (e.g., rate limiting from login → password reset)
+- [ ] If not, is there a documented reason?
+- [ ] Are deferred security items from previous feature reviews revisited?
+- [ ] Does the current feature introduce a new attack surface that existing capabilities do not cover?
+
+## Documentation
+
+Record cross-feature findings in the Security Review Report under a dedicated "Cross-Feature" section. Include:
+
+- Existing feature and capability reviewed
+- Whether the capability should apply to the current feature
+- If deferred, the reason and re-review trigger
 
 ---
 
@@ -112,6 +139,8 @@ The Security Engineer MUST verify every item on the Security Mandate compliance 
 - [ ] Sensitive data is protected at rest and in transit (S5)
 - [ ] Defaults are secure (S6)
 - [ ] No user input is concatenated into commands or queries (S7)
+- [ ] Existing security capabilities from related features (rate limiting, session management, audit logging) have been reviewed for applicability
+- [ ] Deferred security items from previous features are revisited
 
 If any item is unchecked, the Security Engineer MUST reject the implementation.
 

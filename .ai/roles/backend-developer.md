@@ -124,6 +124,7 @@ Before delivering code for review, the Developer MUST verify:
 - [ ] Operation entry points log start, success, and failure with correlationId
 - [ ] Log levels are used correctly
 - [ ] No sensitive data is logged
+- [ ] All logging uses structured logger, not console.log()
 
 If any item is unchecked, the implementation is NOT ready for review.
 

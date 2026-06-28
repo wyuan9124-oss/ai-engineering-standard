@@ -249,7 +249,7 @@ Must include:
 - [ ] Security Mandate items are verified (see security-mandate.md)
 - [ ] Logging Mandate items are verified (see logging-mandate.md)
 - [ ] Code Completion Mandate items are verified (see code-completion-mandate.md)
-- [ ] No console.log / debugger statements remain
+- [ ] No console.log() / debugger statements remain — all logging uses structured logger
 - [ ] No secrets or credentials in code
 - [ ] Error paths are handled (not just happy path)
 - [ ] Input validation is performed at system boundaries

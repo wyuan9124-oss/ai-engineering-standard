@@ -59,7 +59,9 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 **Candidate Goals:**
 
-- ADR (Architecture Decision Record) template and workflow
+- [x] ADR (Architecture Decision Record) template and workflow — DECISIONS.md created
+- [x] RELEASE_STRATEGY.md — formalized release process document created
+- [x] ROADMAP_DETAIL.md — detailed sprint-level roadmap created
 - MEMORY.md structured memory system (one fact per file + frontmatter)
 - Multi-Agent orchestration protocol (parallel dispatch + merge safety)
 - Bug Fix Workflow (formalized from playbook)

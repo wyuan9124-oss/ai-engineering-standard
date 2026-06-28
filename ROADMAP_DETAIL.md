@@ -1,0 +1,168 @@
+# AES Roadmap Detail — v0.5.0
+
+Version: 0.5.0
+Status: Active
+
+---
+
+# Purpose
+
+This document provides a sprint-level breakdown of the v0.5.0 release goals.
+
+It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint goals, task breakdown, dependencies, and acceptance criteria.
+
+---
+
+# v0.5.0 Overview
+
+| Field | Value |
+|-------|-------|
+| Theme | Memory & Orchestration Foundation |
+| Type | MINOR |
+| Status | In Progress |
+| Dependencies | v0.4.0 validation evidence ✅ |
+
+---
+
+# Sprint Plan
+
+## Sprint 1: Foundation Documents (Current)
+
+**Goal:** Create the foundational documents that enable structured decision-making and release management.
+
+### Goals
+
+| ID | Goal | Status | Files |
+|----|------|--------|-------|
+| 1.1 | ADR (Architecture Decision Record) template and workflow | ✅ Complete | `.ai/docs/DECISIONS.md`, `DECISIONS.md` |
+| 1.2 | RELEASE_STRATEGY.md — formalized release process | ✅ Complete | `RELEASE_STRATEGY.md` |
+| 1.3 | ROADMAP_DETAIL.md — detailed sprint-level roadmap | ✅ Complete | `ROADMAP_DETAIL.md` |
+
+**Acceptance Criteria:**
+- ADR template is documented with minimum 5 entries covering past decisions ✅
+- RELEASE_STRATEGY.md defines version numbering, release process, and checklist ✅
+- ROADMAP_DETAIL.md breaks v0.5.0 into concrete sprints with ACs ✅
+
+---
+
+## Sprint 2: Task Contract Upgrade (Planned)
+
+**Goal:** Upgrade the Task Contract and Template to the same quality level as PRD and Architecture Contracts.
+
+**Motivation:** Validation finding P0 — the Task Contract was not used in password-reset validation because it was still at v0.1.0 quality.
+
+| ID | Goal | Dependencies |
+|----|------|--------------|
+| 2.1 | Upgrade contracts/task.md (v0.1.0 → v0.5.0) | Sprint 1 completion |
+| 2.2 | Upgrade templates/task.md (align with new contract) | 2.1 |
+| 2.3 | Update Feature Workflow to reference new Task Contract | 2.2 |
+
+**Acceptance Criteria:**
+- Task Contract has 10+ required sections with Must Include / Must NOT Include rules
+- Task Template provides clear placeholder structure
+- Feature Workflow Step 5 references the upgraded contract
+- Validation: run a small feature through the upgraded Task workflow
+
+---
+
+## Sprint 3: Cross-Feature Security & Checklist Hardening (Planned)
+
+**Goal:** Address validation findings P0 and P1 from the password-reset validation.
+
+**Motivation:**
+- P0: Add "Cross-Feature Security Check" to Security Engineer role (SEC missed rate limiting integration from login-feature)
+- P1: Add "Structured logging check" to Developer Implementation Checklist
+
+| ID | Goal | Dependencies |
+|----|------|--------------|
+| 3.1 | Update Security Engineer role with cross-feature security check requirement | Sprint 1 |
+| 3.2 | Update Developer Implementation Checklist with structured logging verification | Sprint 1 |
+| 3.3 | Update Backend Developer role to reference new checklist items | 3.2 |
+
+**Acceptance Criteria:**
+- Security Engineer role document has explicit "Cross-Feature Security Review" section
+- Developer checklist includes "All logging uses structured logger, not console.log()"
+- Both changes validated in a feature that shares context with existing code
+
+---
+
+## Sprint 4: Workflow Formalization (Planned)
+
+**Goal:** Formalize Bug Fix, Refactor, and Hotfix workflows from playbook status to formal workflow definitions.
+
+**Motivation:** Only the Feature workflow is currently formalized. Bug Fix and Refactor workflows are playbooks only (text guides, not process definitions).
+
+| ID | Goal | Dependencies |
+|----|------|--------------|
+| 4.1 | Define Bug Fix Workflow (formal contracts + templates) | Sprint 2 |
+| 4.2 | Define Refactor Workflow | Sprint 2 |
+| 4.3 | Define Hotfix Workflow (fast-track variant) | 4.1 |
+
+**Acceptance Criteria:**
+- Each workflow has its own directory in `.ai/workflows/`
+- Each workflow references applicable roles and contracts
+- Hotfix workflow includes an expedited gate process (reduced gates for time-sensitive fixes)
+
+---
+
+## Sprint 5: Memory & Multi-Agent (Planned)
+
+**Goal:** Introduce structured memory system and multi-agent orchestration protocol.
+
+**Motivation:** AES currently has no mechanism for persisting context between sessions or coordinating multiple AI agents working on the same project.
+
+| ID | Goal | Dependencies |
+|----|------|--------------|
+| 5.1 | MEMORY.md — structured memory system (one fact per file + frontmatter) | Sprint 1 |
+| 5.2 | Multi-Agent orchestration protocol (parallel dispatch + merge safety) | 5.1 |
+| 5.3 | Cross-model validation protocol | 5.2 |
+
+**Acceptance Criteria:**
+- MEMORY.md defines fact file format, frontmatter schema, and directory structure
+- Orchestration protocol defines dispatch rules, conflict detection, and merge strategy
+- Cross-model validation protocol defines at least 2 validation scenarios
+
+---
+
+# Dependency Map
+
+```
+Sprint 1 (Foundation Docs)
+    ↓
+Sprint 2 (Task Contract) ←── Sprint 3 (Security Hardening)
+    ↓                              ↓
+Sprint 4 (Workflow Formalization) ←───┘
+    ↓
+Sprint 5 (Memory & Multi-Agent)
+    ↓
+v0.5.0 Release
+```
+
+---
+
+# Risk Register
+
+| Risk | Likelihood | Impact | Mitigation |
+|------|:---:|:---:|-----------|
+| Task Contract upgrade overscoped | Medium | High | Limit to v0.4.0 contract style. No new innovations. |
+| Multi-agent protocol too abstract without real projects | High | Medium | Validate with a 2-agent project before finalizing. |
+| Workflow formalization duplicates playbook content | Low | Low | Workflows define process + gates; playbooks provide guidance. Distinct purposes. |
+| Memory system design adds complexity without clear benefit | Medium | High | Start simple: one fact per file. No database. No vector store. |
+
+---
+
+# Release Criteria
+
+v0.5.0 is complete when:
+
+- [ ] Sprint 1 deliverables are complete ✅
+- [ ] Sprint 2 deliverables are complete (Task Contract upgrade)
+- [ ] Sprint 3 deliverables are complete (Security hardening)
+- [ ] Sprint 4 deliverables are complete (Bug Fix, Refactor, Hotfix workflows)
+- [ ] Sprint 5 deliverables are complete (Memory + Multi-Agent)
+- [ ] At least one validation project exercises the new capabilities
+- [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
+
+---
+
+`ROADMAP_DETAIL.md` is part of the AES documentation framework.

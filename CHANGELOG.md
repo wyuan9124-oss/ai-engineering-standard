@@ -1,4 +1,21 @@
-# Changelog
+## v0.5.0 — Memory & Orchestration Foundation
+
+### Added
+
+- **ADR System** — .ai/docs/DECISIONS.md + DECISIONS.md with template, index, and 7 past ADR entries (ADR-0001 through ADR-0007)
+- **RELEASE_STRATEGY.md** — formalized release process document: version numbering, release cadence, step-by-step process, checklist
+- **ROADMAP_DETAIL.md** — sprint-level roadmap for v0.5.0 with 5 sprints, dependency map, risk register, and release criteria
+
+### Changed
+
+- **ROADMAP.md** — v0.4.0 validation marked complete, v0.5.0 promoted to Current status
+- **VERSION** — 0.4.0 → 0.5.0
+
+### Fixed
+
+- ROADMAP.md missing v0.4.0 validation checkbox (was unchecked despite completed Password Reset validation)
+
+---# Changelog
 
 ## v0.4.0 — Rules & Agent Ecosystem
 
@@ -83,3 +100,4 @@ v0.4.0 integrates patterns from 5 GitHub community projects:
 ### Notes
 
 Initial engineering baseline established after the first end-to-end validation of AES.
+

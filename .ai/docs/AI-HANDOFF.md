@@ -1,7 +1,7 @@
 # AI HANDOFF
 
-Version: v0.4.0
-Status: Rules & Agent Ecosystem Release
+Version: v0.5.0
+Status: Memory & Orchestration Foundation Release
 
 ---
 
@@ -37,22 +37,52 @@ AES is an engineering standard.
 
 Current Release
 
-v0.4.0
+v0.5.0
 
 Previous Release
 
-v0.3.0
+v0.4.0
 
 Next Release
 
-v0.5.0
+v0.6.0
 
 Release Theme
 
-Rules & Agent Ecosystem — completed.
+Memory & Orchestration Foundation — in progress.
 
 ---
 
+
+# What Changed in v0.5.0
+
+## ADR System (NEW)
+
+Created full Architecture Decision Record system:
+
+- .ai/docs/DECISIONS.md — complete ADR document with template, index, 7 entries
+- DECISIONS.md (root) — entry point with quick reference table
+- ADR template format: Context, Decision, Alternatives, Consequences, Compliance
+- 7 ADR entries covering foundational decisions (ADR-0001 through ADR-0007)
+
+## Release Strategy (NEW)
+
+- RELEASE_STRATEGY.md — formalized release process
+- Version numbering policy (SemVer for AES framework)
+- Step-by-step release process with checklist
+- Cadence guidance (on-demand during active development)
+
+## Roadmap Detail (NEW)
+
+- ROADMAP_DETAIL.md — sprint-level breakdown of v0.5.0
+- 5 sprints with goals, ACs, and dependencies
+- Dependency map and risk register
+
+## ROADMAP Updates
+
+- v0.4.0 validation marked complete (Password Reset validation)
+- v0.5.0 promoted to Current status
+- Candidate goals updated with checkboxes for completed items
 # What Changed in v0.4.0
 
 ## Rules Layer (NEW)
@@ -93,7 +123,7 @@ PM Self Review → PRD Acceptance → Code Review → Security Review → Testin
 
 ---
 
-# Repository Structure (v0.4.0)
+# Repository Structure (v0.5.0)
 
 ```
 AGENTS.md                   ← NEW: Cross-tool compatibility
@@ -172,7 +202,7 @@ Documentation Engineer (Release) ← Gate 5
 
 ---
 
-# Known Gaps (as of v0.4.0)
+# Known Gaps (as of v0.5.0)
 
 1. **Tier 3 (Skills)** is designed but not yet implemented — placeholder for v0.5.0+
 2. **Multi-Agent orchestration protocol** (parallel dispatch, merge safety) is not yet defined
@@ -232,8 +262,10 @@ None
 
 # Immediate Next Task
 
-Validate v0.4.0 by running a real feature through the complete 10-step workflow with all 6 Quality Gates.
+Validate v0.5.0 by running a real feature that exercises the ADR system and upgraded workflows.
 
 ---
 
 # Handoff Complete
+
+

@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.6.0 — Automation & Verification
+
+### Added
+
+- **Contract JSON Schema** — .ai/schemas/prd.json, .ai/schemas/task.json, .ai/schemas/architecture.json
+  - Machine-readable contract definitions for automated compliance checking
+  - PRD Schema: 15 sections with field types, required patterns, and must-not-include rules
+  - Task Schema: 14 sections with priority/complexity enums and checklist validation
+  - Architecture Schema: 14 sections with component/module structure validation
+
+### Changed
+
+- **ROADMAP.md** — v0.5.0 marked Superseded, v0.6.0 promoted to Current status
+- **VERSION** — 0.5.0 → 0.6.0
+
+---
+
 ## v0.5.0 — Memory & Orchestration Foundation
 
 ### Added
@@ -118,5 +135,6 @@ v0.4.0 integrates patterns from 5 GitHub community projects:
 ### Notes
 
 Initial engineering baseline established after the first end-to-end validation of AES.
+
 
 

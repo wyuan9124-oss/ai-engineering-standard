@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aes://schemas/task.json",
+  "title": "Development Task",
+  "description": "JSON Schema for AES Task Contract v0.5.0. Validates the structure of a parsed task document.",
+  "version": "0.6.0",
+  "type": "object",
+  "required": [
+    "documentInformation",
+    "title",
+    "description",
+    "input",
+    "expectedOutput",
+    "acceptanceCriteria",
+    "technicalRequirements",
+    "dependencies",
+    "priority",
+    "complexity",
+    "risks",
+    "implementationChecklist",
+    "definitionOfDone",
+    "handoffChecklist"
+  ],
+  "properties": {
+    "documentInformation": {
+      "type": "object",
+      "required": ["taskId", "version", "date", "author", "status"],
+      "properties": {
+        "taskId": { "type": "string", "pattern": "^TASK-\\d{3}$" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "date": { "type": "string", "format": "date" },
+        "author": { "type": "string", "enum": ["Architect"] },
+        "status": { "type": "string", "enum": ["Draft", "In Progress", "In Review", "Done", "Blocked"] }
+      }
+    },
+    "title": {
+      "type": "string",
+      "description": "Short, descriptive title. Maximum 10 words. Include component name.",
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "description": "Clear summary. Maximum 5 sentences.",
+      "maxLength": 1000
+    },
+    "input": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceDocument", "section", "extract"],
+        "properties": {
+          "sourceDocument": { "type": "string" },
+          "section": { "type": "string" },
+          "extract": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "expectedOutput": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["filePath", "action", "description"],
+        "properties": {
+          "filePath": { "type": "string" },
+          "action": { "type": "string", "enum": ["NEW", "MODIFY", "DELETE"] },
+          "description": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "given", "when", "then", "traceTo"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-\\d{3}$" },
+          "given": { "type": "string" },
+          "when": { "type": "string" },
+          "then": { "type": "string" },
+          "traceTo": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "technicalRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["requirement", "source", "verification"],
+        "properties": {
+          "requirement": { "type": "string" },
+          "source": { "type": "string" },
+          "verification": { "type": "string", "enum": ["Code review", "Linter", "Test", "Manual check"] }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dependency", "type", "impact"],
+        "properties": {
+          "dependency": { "type": "string" },
+          "type": { "type": "string", "enum": ["Task", "Module", "Data"] },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low"]
+    },
+    "complexity": {
+      "type": "string",
+      "enum": ["XS", "S", "M", "L", "XL"]
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "likelihood", "impact", "mitigation", "owner"],
+        "properties": {
+          "description": { "type": "string" },
+          "likelihood": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "impact": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "mitigation": { "type": "string" },
+          "owner": { "type": "string" }
+        }
+      }
+    },
+    "implementationChecklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "verified"],
+        "properties": {
+          "item": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      },
+      "minItems": 12
+    },
+    "definitionOfDone": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "verified"],
+        "properties": {
+          "item": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      },
+      "minItems": 7
+    },
+    "handoffChecklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "verified"],
+        "properties": {
+          "item": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      },
+      "minItems": 14
+    }
+  }
+}

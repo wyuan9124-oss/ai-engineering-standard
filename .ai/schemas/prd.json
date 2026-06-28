@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aes://schemas/prd.json",
+  "title": "Product Requirement Document",
+  "description": "JSON Schema for AES PRD Contract v0.3.0. Validates the structure of a parsed PRD document.",
+  "version": "0.6.0",
+  "type": "object",
+  "required": [
+    "documentInformation",
+    "overview",
+    "businessGoal",
+    "problemStatement",
+    "scope",
+    "functionalRequirements",
+    "businessRules",
+    "userStories",
+    "nonFunctionalRequirements",
+    "acceptanceCriteria",
+    "risks",
+    "dependencies",
+    "assumptions",
+    "openQuestions",
+    "handoffChecklist"
+  ],
+  "properties": {
+    "documentInformation": {
+      "type": "object",
+      "description": "Document identity and audit trail.",
+      "required": ["version", "date", "authorRole", "status"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "date": { "type": "string", "format": "date" },
+        "authorRole": { "type": "string", "enum": ["Product Manager"] },
+        "status": { "type": "string", "enum": ["Draft", "In Review", "Approved"] }
+      },
+      "mustNotInclude": ["technicalImplementation"]
+    },
+    "overview": {
+      "type": "object",
+      "description": "One-paragraph summary. Maximum 5 sentences.",
+      "required": ["what", "who", "why"],
+      "properties": {
+        "what": { "type": "string", "maxLength": 500 },
+        "who": { "type": "string", "maxLength": 200 },
+        "why": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "businessGoal": {
+      "type": "object",
+      "description": "Measurable business outcomes.",
+      "required": ["objective", "successMetric", "ifNotBuilt"],
+      "properties": {
+        "objective": { "type": "string" },
+        "successMetric": { "type": "string" },
+        "ifNotBuilt": { "type": "string" }
+      },
+      "mustNotInclude": ["technicalImplementation", "architectureDecisions"]
+    },
+    "problemStatement": {
+      "type": "object",
+      "description": "User problem independent of any solution.",
+      "required": ["problem", "workaround", "cost"],
+      "properties": {
+        "problem": { "type": "string" },
+        "workaround": { "type": "string" },
+        "cost": { "type": "string" }
+      },
+      "mustNotInclude": ["solutionDescription", "technologyName"]
+    },
+    "scope": {
+      "type": "object",
+      "required": ["inScope", "outOfScope"],
+      "properties": {
+        "inScope": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "outOfScope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "reason"],
+            "properties": {
+              "item": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "functionalRequirements": {
+      "type": "array",
+      "description": "What the system must do, in verifiable terms.",
+      "items": {
+        "type": "object",
+        "required": ["id", "condition", "action", "expectedResult"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^FR-\\d{3}$" },
+          "condition": { "type": "string" },
+          "action": { "type": "string" },
+          "expectedResult": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "businessRules": {
+      "type": "array",
+      "description": "Domain constraints from the business, not technical design.",
+      "items": {
+        "type": "object",
+        "required": ["rule", "source"],
+        "properties": {
+          "rule": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      },
+      "mustNotInclude": ["technologyChoice", "implementationDetail"]
+    },
+    "userStories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["userType", "action", "value"],
+        "properties": {
+          "userType": { "type": "string" },
+          "action": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "nonFunctionalRequirements": {
+      "type": "object",
+      "description": "Quality attributes with measurable targets.",
+      "required": ["performance", "security", "reliability", "usability", "compatibility"],
+      "properties": {
+        "performance": { "type": "string" },
+        "security": { "type": "string" },
+        "reliability": { "type": "string" },
+        "usability": { "type": "string" },
+        "compatibility": { "type": "string" }
+      },
+      "mustNotInclude": ["implementationDetail"]
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "given", "when", "then"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-\\d{3}$" },
+          "given": { "type": "string" },
+          "when": { "type": "string" },
+          "then": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "likelihood", "impact", "mitigation"],
+        "properties": {
+          "description": { "type": "string" },
+          "likelihood": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "impact": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dependsOn", "reason", "impact", "status"],
+        "properties": {
+          "dependsOn": { "type": "string" },
+          "reason": { "type": "string" },
+          "impact": { "type": "string" },
+          "status": { "type": "string", "enum": ["available", "in progress", "at risk"] }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "assumption", "reason", "ifWrong", "validatedBy"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ASM-\\d{3}$" },
+          "assumption": { "type": "string" },
+          "reason": { "type": "string" },
+          "ifWrong": { "type": "string" },
+          "validatedBy": { "type": "string" }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "whyMatters", "answeredBy"],
+        "properties": {
+          "question": { "type": "string" },
+          "whyMatters": { "type": "string" },
+          "answeredBy": { "type": "string" }
+        }
+      }
+    },
+    "handoffChecklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "verified"],
+        "properties": {
+          "item": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      },
+      "minItems": 15
+    }
+  }
+}

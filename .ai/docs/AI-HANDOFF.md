@@ -1,7 +1,7 @@
 # AI HANDOFF
 
-Version: v0.5.0
-Status: Memory & Orchestration Foundation Release
+Version: v0.6.0
+Status: Automation & Verification Release
 
 ---
 
@@ -37,23 +37,40 @@ AES is an engineering standard.
 
 Current Release
 
-v0.5.0
+v0.6.0
 
 Previous Release
 
-v0.4.0
+v0.5.0
 
 Next Release
 
-v0.6.0
+v0.7.0
 
 Release Theme
 
-Memory & Orchestration Foundation — released.
+Automation & Verification — in progress.
 
 ---
 
 
+
+# What Changed in v0.6.0
+
+## Contract JSON Schema (NEW)
+
+Created machine-readable JSON Schema definitions for the 3 core contracts:
+
+- .ai/schemas/prd.json — PRD Contract schema (15 sections, field types, must-not-include rules)
+- .ai/schemas/task.json — Task Contract schema (14 sections, checklist validation)
+- .ai/schemas/architecture.json — Architecture Contract schema (14 sections, module structure)
+
+Each schema defines:
+- Required sections and ordering
+- Field types, formats, and allowed values (enums)
+- Must-not-include patterns for role boundary enforcement
+- Minimum item counts for arrays (e.g., minItems for Functional Requirements)
+- Checklist structures (Handoff Checklist, Implementation Checklist) with boolean verification
 # What Changed in v0.5.0
 
 ## ADR System (NEW)
@@ -262,11 +279,12 @@ None
 
 # Immediate Next Task
 
-Begin v0.6.0 planning (Automation & Verification). Validate v0.5.0 with a multi-model project to exercise Cross-Model Validation Protocol.
+Define Cross-Harness Review protocol and execute with 2+ AI models. Populate Tier 3 Skills.
 
 ---
 
 # Handoff Complete
+
 
 
 

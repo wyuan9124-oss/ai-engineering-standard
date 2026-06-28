@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aes://schemas/architecture.json",
+  "title": "Architecture Document",
+  "description": "JSON Schema for AES Architecture Contract v0.4.0. Validates the structure of a parsed Architecture Document.",
+  "version": "0.6.0",
+  "type": "object",
+  "required": [
+    "documentInformation",
+    "overview",
+    "goals",
+    "constraints",
+    "systemDesign",
+    "dataDesign",
+    "apiDesign",
+    "nonFunctionalDesign",
+    "securityDesign",
+    "moduleBreakdown",
+    "technicalRisks",
+    "technicalDependencies",
+    "assumptions",
+    "openTechnicalQuestions"
+  ],
+  "properties": {
+    "documentInformation": {
+      "type": "object",
+      "required": ["version", "date", "authorRole", "status", "prdReference"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "date": { "type": "string", "format": "date" },
+        "authorRole": { "type": "string", "enum": ["Architect"] },
+        "status": { "type": "string", "enum": ["Draft", "In Review", "Approved"] },
+        "prdReference": { "type": "string", "pattern": "^prd\\.md v\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "overview": {
+      "type": "object",
+      "description": "Technical summary of the architecture approach.",
+      "required": ["approach", "keyDecisions", "scope"],
+      "properties": {
+        "approach": { "type": "string" },
+        "keyDecisions": { "type": "array", "items": { "type": "string" } },
+        "scope": { "type": "string" }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "description": "Architecture goals that satisfy PRD requirements.",
+      "items": {
+        "type": "object",
+        "required": ["goal", "prdRequirement", "rationale"],
+        "properties": {
+          "goal": { "type": "string" },
+          "prdRequirement": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["technology", "timeline", "budget", "compliance"],
+      "properties": {
+        "technology": { "type": "array", "items": { "type": "string" } },
+        "timeline": { "type": "string" },
+        "budget": { "type": "string" },
+        "compliance": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "systemDesign": {
+      "type": "object",
+      "description": "High-level architecture and component design.",
+      "required": ["architecture", "components", "dataFlow"],
+      "properties": {
+        "architecture": { "type": "string" },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "dataFlow": { "type": "string" }
+      }
+    },
+    "dataDesign": {
+      "type": "object",
+      "description": "Data storage, schema, and migration strategy.",
+      "required": ["storage", "schema", "migration"],
+      "properties": {
+        "storage": { "type": "string" },
+        "schema": { "type": "string" },
+        "migration": { "type": "string" }
+      }
+    },
+    "apiDesign": {
+      "type": "object",
+      "description": "API contracts between components.",
+      "required": ["interfaces", "contracts"],
+      "properties": {
+        "interfaces": { "type": "array", "items": { "type": "string" } },
+        "contracts": { "type": "string" }
+      }
+    },
+    "nonFunctionalDesign": {
+      "type": "object",
+      "description": "How NFRs are achieved (not just defined).",
+      "required": ["performance", "scalability", "availability"],
+      "properties": {
+        "performance": { "type": "string" },
+        "scalability": { "type": "string" },
+        "availability": { "type": "string" }
+      }
+    },
+    "securityDesign": {
+      "type": "object",
+      "description": "Security architecture addressing PRD security NFRs.",
+      "required": ["authentication", "authorization", "dataProtection", "auditLogging"],
+      "properties": {
+        "authentication": { "type": "string" },
+        "authorization": { "type": "string" },
+        "dataProtection": { "type": "string" },
+        "auditLogging": { "type": "string" }
+      }
+    },
+    "moduleBreakdown": {
+      "type": "array",
+      "description": "Concrete modules/components with responsibilities.",
+      "items": {
+        "type": "object",
+        "required": ["name", "responsibility", "interfaces", "dependencies"],
+        "properties": {
+          "name": { "type": "string" },
+          "responsibility": { "type": "string" },
+          "interfaces": { "type": "array", "items": { "type": "string" } },
+          "dependencies": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "minItems": 1
+    },
+    "technicalRisks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk", "likelihood", "impact", "mitigation", "owner"],
+        "properties": {
+          "risk": { "type": "string" },
+          "likelihood": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "impact": { "type": "string", "enum": ["Low", "Medium", "High"] },
+          "mitigation": { "type": "string" },
+          "owner": { "type": "string" }
+        }
+      }
+    },
+    "technicalDependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dependency", "type", "impact", "status"],
+        "properties": {
+          "dependency": { "type": "string" },
+          "type": { "type": "string" },
+          "impact": { "type": "string" },
+          "status": { "type": "string", "enum": ["available", "in progress", "at risk"] }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "assumption", "reason", "ifWrong"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ARCH-ASM-\\d{3}$" },
+          "assumption": { "type": "string" },
+          "reason": { "type": "string" },
+          "ifWrong": { "type": "string" }
+        }
+      }
+    },
+    "openTechnicalQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "whyMatters", "answeredBy"],
+        "properties": {
+          "question": { "type": "string" },
+          "whyMatters": { "type": "string" },
+          "answeredBy": { "type": "string" }
+        }
+      }
+    }
+  }
+}

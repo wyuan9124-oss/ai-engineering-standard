@@ -18,7 +18,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | v0.2.0 | — | Engineering Baseline | Superseded |
 | v0.3.0 | 2026-06 | Foundation Hardening | Superseded |
 | v0.4.0 | 2026-06 | Rules & Agent Ecosystem | Superseded |
-| v0.5.0 | 2026-06 | Memory & Orchestration Foundation | **Current** |
+| v0.5.0 | 2026-06 | Memory & Orchestration Foundation | Superseded |
+| v0.6.0 | 2026-06 | Automation & Verification | **Current** |
 
 ---
 
@@ -78,13 +79,15 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 ---
 
-## v0.6.0 — Automation & Verification (Planned)
+## v0.6.0 — Automation & Verification
 
+
+**Status:** In Progress
 **Theme:** Move from manual compliance checking to automated enforcement.
 
 **Candidate Goals:**
 
-- Contract JSON Schema definitions for automated compliance checking
+- [x] Contract JSON Schema definitions — .ai/schemas/prd.json, task.json, architecture.json
 - Cross-Harness Review protocol (two AI models independently verify)
 - Pre-commit hooks for Rules compliance
 - CI integration for Quality Gates

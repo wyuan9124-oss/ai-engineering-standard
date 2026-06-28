@@ -81,8 +81,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 ## v0.6.0 — Automation & Verification
 
+**Status:** Released
 
-**Status:** In Progress
 **Theme:** Move from manual compliance checking to automated enforcement.
 
 **Candidate Goals:**
@@ -91,7 +91,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Cross-Harness Review protocol — .ai/docs/cross-harness-review.md (model selection, execution flow, verdict rules)
 - [x] Pre-commit hooks — .githooks/pre-commit (PowerShell, 5 checks), .ai/docs/pre-commit-hooks.md (documentation + setup guide)
 - [x] CI integration for Quality Gates — .ai/ci/github-actions.yml (4 jobs: compliance, pre-commit, tests, report) + .ai/docs/ci-integration.md (docs + customization)
-- Automated artifact traceability checking
+- [x] Automated artifact traceability checking — scripts/validate-contract.ps1 (reusable validation script) + validation report (sandbox/schema-validation/)
 
 **Dependencies:** v0.5.0 memory layer, multiple project validations
 
@@ -123,3 +123,4 @@ All roadmap items must align with AES Constitution principles:
 5. **Community Informed:** All features reference real community best practices from GitHub.
 
 The roadmap is a living document. It evolves with every release based on validation findings.
+

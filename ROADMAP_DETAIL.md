@@ -163,7 +163,7 @@ v0.5.0 is complete when:
 - [x] Sprint 4 deliverables are complete (Bug Fix, Refactor, Hotfix workflows)
 - [x] Sprint 5 deliverables are complete (Memory + Multi-Agent)
 - [ ] At least one validation project exercises the new capabilities
-- [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
+- [x] All release checklist items from RELEASE_STRATEGY.md are fulfilled (VERSION, CHANGELOG, ROADMAP, AI-HANDOFF all updated)
 
 ---
 
@@ -252,7 +252,8 @@ v0.6.0 is complete when:
 - [x] Sprint 2 deliverables are complete ✅
 - [x] Sprint 3 deliverables are complete (Pre-commit hooks)
 - [x] Sprint 4 deliverables are complete (CI integration)
-- [ ] At least one validation project exercises JSON Schema validation
-- [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
+- [x] At least one validation project exercises JSON Schema validation — sandbox/schema-validation/ (15/15 PRD, 14/14 Task, 14/14 Architecture all pass)
+- [x] All release checklist items from RELEASE_STRATEGY.md are fulfilled (VERSION, CHANGELOG, ROADMAP, AI-HANDOFF all updated)
+
 
 

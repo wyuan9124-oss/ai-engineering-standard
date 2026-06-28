@@ -10,6 +10,13 @@
   - Task Schema: 14 sections with priority/complexity enums and checklist validation
   - Architecture Schema: 14 sections with component/module structure validation
 
+- **Cross-Harness Review Protocol** — `.ai/docs/cross-harness-review.md` with model selection, execution flow, comparison criteria, verdict rules, and report format
+- **Pre-commit Hooks** — `.githooks/pre-commit` (bash wrapper) + `.githooks/pre-commit.ps1` (PowerShell, 5 checks) + `.ai/docs/pre-commit-hooks.md` (documentation)
+- **CI Integration** — `.ai/ci/github-actions.yml` (4-job workflow) + `.ai/docs/ci-integration.md` (documentation)
+- **Contract Validation Script** — `scripts/validate-contract.ps1` for automated compliance checking
+- **Validation Project** — `sandbox/schema-validation/` — all 3 documents comply (15/15 PRD, 14/14 Task, 14/14 Architecture)
+- **Cross-Harness Review reference** — added to Reviewer role
+- **Pre-commit hook enabled** — git hooksPath set to .githooks/
 ### Changed
 
 - **ROADMAP.md** — v0.5.0 marked Superseded, v0.6.0 promoted to Current status

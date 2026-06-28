@@ -65,12 +65,12 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Task Contract upgrade — contracts/task.md (v0.1.0 → v0.5.0), templates/task.md aligned
 - [x] Cross-Feature Security Check — added to Security Engineer role (Responsibilities, Gate checklist, dedicated section)
 - [x] Structured logging verification — added to Developer Implementation Checklist
-- MEMORY.md structured memory system (one fact per file + frontmatter)
-- Multi-Agent orchestration protocol (parallel dispatch + merge safety)
+- [x] MEMORY.md — structured memory system (fact format, frontmatter schema, directory structure)
+- [x] Multi-Agent orchestration protocol — .ai/docs/orchestration.md (dispatch rules, conflict detection, merge strategy)
 - [x] Bug Fix Workflow (.ai/workflows/bug-fix.md) — 9 steps, 5 gates, formalized from playbook
 - [x] Refactor Workflow (.ai/workflows/refactor.md) — 7 steps, 4 gates
 - [x] Hotfix Workflow (.ai/workflows/hotfix.md) — expedited, 7 steps, 6 gates, Critical-only
-- Cross-model validation protocol
+- [x] Cross-model validation protocol — .ai/docs/cross-model-validation.md (2 scenarios, comparison criteria, report format)
 
 **Dependencies:** v0.4.0 validation evidence
 

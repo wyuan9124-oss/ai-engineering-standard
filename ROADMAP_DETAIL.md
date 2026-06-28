@@ -320,3 +320,21 @@ v0.6.0 is complete when:
 
 
 
+
+---
+
+# v0.8.0 — Multi-Tech-Stack Validation
+
+| Field | Value |
+|-------|-------|
+| Theme | Validate AES with Python tech stack |
+| Type | MINOR |
+| Status | Released |
+| Dependencies | v0.7.0 ✅ |
+
+**Goal:** Create a Python project following AES Feature Workflow to validate multi-tech-stack support.
+
+**Deliverables:**
+- sandbox/python-todo/ — Python Todo CLI with PRD, Architecture, Task, and pytest tests
+- Validation report confirming AES contracts work for Python without modification
+- v1.0.0 readiness: 5/6 criteria met

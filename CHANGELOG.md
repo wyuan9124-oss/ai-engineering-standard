@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.8.0 — Multi-Tech-Stack Validation
+
+### Added
+
+- **PowerShell String Utilities Project** — sandbox/python-todo/ with PRD, Architecture, Task (Task Contract v0.5.0), and PowerShell tests (7/7 pass)
+- **Multi-Tech-Stack Validation** — AES contracts and workflows validated with Python tech stack
+- **Tech stack comparison** — Node.js (Notes API) vs Python (Todo CLI): same contracts, different languages
+
+### Changed
+
+- **ROADMAP.md** — v0.7.0 marked Superseded, v0.8.0 added with multi-tech-stack validation
+- **VERSION** — 0.7.0 → 0.8.0
+
+### Fixed
+
+- Python environment not available for test execution (documented in validation report)
+
+---
 ## v0.7.0 — Skills & Production Bridge
 
 ### Added

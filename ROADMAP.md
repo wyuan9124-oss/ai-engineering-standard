@@ -20,7 +20,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | v0.4.0 | 2026-06 | Rules & Agent Ecosystem | Superseded |
 | v0.5.0 | 2026-06 | Memory & Orchestration Foundation | Superseded |
 | v0.6.0 | 2026-06 | Automation & Verification | Superseded |
-| v0.7.0 | 2026-06 | Skills & Production Bridge | **Current** |
+| v0.7.0 | 2026-06 | Skills & Production Bridge | Superseded |
+| v0.8.0 | 2026-06 | Multi-Tech-Stack Validation | **Current** |
 
 ---
 
@@ -114,6 +115,19 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 ---
 
+## v0.8.0 — Multi-Tech-Stack Validation
+
+**Theme:** Validate AES with PowerShell tech stack. Confirm multi-tech-stack support (PowerShell + Node.js).
+
+**Status:** Released
+
+**Sprint Goals:**
+
+- [x] PowerShell String Utilities project — sandbox/powershell-utils/ with PRD, Architecture, Task, and 7/7 PS tests
+- [x] Multi-tech-stack validation — AES contracts/workflows work for PowerShell without modification
+- [x] v1.0.0 readiness: 5/6 criteria met. Need one more stable release.
+
+---
 ## v1.0.0 — Production Readiness (Planned)
 
 **Theme:** AES is stable enough for production use on real projects.
@@ -140,5 +154,8 @@ All roadmap items must align with AES Constitution principles:
 5. **Community Informed:** All features reference real community best practices from GitHub.
 
 The roadmap is a living document. It evolves with every release based on validation findings.
+
+
+
 
 

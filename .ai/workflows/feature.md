@@ -100,15 +100,35 @@ Architect
 
 Output
 
-Task List
+Task List (one .md file per task)
 
 Contract
 
-contracts/task.md
+contracts/task.md (v0.5.0)
 
 Template
 
-templates/task.md
+templates/task.md (v0.5.0)
+
+Action
+
+Break down the Architecture into individual, dependency-ordered tasks.
+
+Each task must follow the Task Contract with all 14 required sections.
+
+Assign each task:
+- Task ID (TASK-NNN)
+- Priority based on dependency graph
+- Complexity estimate (XS / S / M / L / XL)
+- Dependencies referencing other task IDs
+
+Complete the Handoff Checklist defined in contracts/task.md before assigning tasks to Developers.
+
+Gate
+
+Architect Self Review: Architect verifies the Handoff Checklist before any task is assigned to a Developer.
+
+All tasks must be dependency-ordered with no circular dependencies.
 
 ---
 
@@ -250,3 +270,4 @@ All roles must comply with AES Rules according to the three-tier loading system 
 | **Tier 1 (Mandates)** | Always-On — every session | All roles, all steps |
 | **Tier 2 (Principles)** | Contextual — when relevant | Role-specific |
 | **Tier 3 (Skills)** | On-Demand — loaded by path or reference | Future extension |
+

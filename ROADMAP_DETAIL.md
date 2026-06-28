@@ -45,7 +45,7 @@ It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint g
 
 ---
 
-## Sprint 2: Task Contract Upgrade (Planned)
+## Sprint 2: Task Contract Upgrade ✅ (Complete)
 
 **Goal:** Upgrade the Task Contract and Template to the same quality level as PRD and Architecture Contracts.
 
@@ -58,14 +58,14 @@ It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint g
 | 2.3 | Update Feature Workflow to reference new Task Contract | 2.2 |
 
 **Acceptance Criteria:**
-- Task Contract has 10+ required sections with Must Include / Must NOT Include rules
-- Task Template provides clear placeholder structure
-- Feature Workflow Step 5 references the upgraded contract
-- Validation: run a small feature through the upgraded Task workflow
+- ✅ Task Contract has 14 required sections with Must Include / Must NOT Include rules
+- ✅ Task Template provides clear placeholder structure matching contract
+- ✅ Feature Workflow Step 5 references Task Contract with Handoff Checklist and Quality Gates
+- ⏳ Validation: pending (will be done in next full feature validation)
 
 ---
 
-## Sprint 3: Cross-Feature Security & Checklist Hardening (Planned)
+## Sprint 3: Cross-Feature Security & Checklist Hardening (Planned — Next)
 
 **Goal:** Address validation findings P0 and P1 from the password-reset validation.
 
@@ -127,9 +127,9 @@ It supplements [ROADMAP.md](../ROADMAP.md) with execution-level detail: sprint g
 # Dependency Map
 
 ```
-Sprint 1 (Foundation Docs)
+Sprint 1 (Foundation Docs) ✅
     ↓
-Sprint 2 (Task Contract) ←── Sprint 3 (Security Hardening)
+Sprint 2 (Task Contract) ✅ ←── Sprint 3 (Security Hardening)
     ↓                              ↓
 Sprint 4 (Workflow Formalization) ←───┘
     ↓
@@ -156,7 +156,7 @@ v0.5.0 Release
 v0.5.0 is complete when:
 
 - [ ] Sprint 1 deliverables are complete ✅
-- [ ] Sprint 2 deliverables are complete (Task Contract upgrade)
+- [x] Sprint 2 deliverables are complete (Task Contract upgrade)
 - [ ] Sprint 3 deliverables are complete (Security hardening)
 - [ ] Sprint 4 deliverables are complete (Bug Fix, Refactor, Hotfix workflows)
 - [ ] Sprint 5 deliverables are complete (Memory + Multi-Agent)
@@ -166,3 +166,5 @@ v0.5.0 is complete when:
 ---
 
 `ROADMAP_DETAIL.md` is part of the AES documentation framework.
+
+

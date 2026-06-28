@@ -289,7 +289,7 @@ v0.6.0 is complete when:
 - ✅ 3 Skills created in `.ai/skills/` with frontmatter and body content
 - ✅ rule-priority.md references Tier 3 Skills with format, loading mechanism, and priority
 
-## Sprint 2: Contract Alignment (Planned)
+## Sprint 2: Contract Alignment ✅ (Complete)
 
 **Goal:** Upgrade remaining contracts to v0.5.0+ format.
 
@@ -316,3 +316,4 @@ v0.6.0 is complete when:
 | 4.1 | Select and scope a real project |
 | 4.2 | Run full Feature Workflow end-to-end |
 | 4.3 | Document validation results |
+

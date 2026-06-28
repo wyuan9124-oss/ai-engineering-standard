@@ -108,7 +108,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 **Sprint Goals:**
 
 - [x] Tier 3 Skills System — .ai/skills/ with 3 Skills (project-bootstrap, nodejs-backend, validation-runner), rule-priority.md updated
-- [ ] Contract Alignment — upgrade review.md and test-report.md to v0.5.0+
+- [x] Contract Alignment — contracts/review.md (v0.4.0 → v0.5.0), contracts/test-report.md (v0.4.0 → v0.5.0), both with section-level Purpose/Must Include/Must NOT Include rules and Quality Gates
 - [ ] Cross-Model Validation Execution — run protocol with 2+ AI models
 - [ ] Third Validation Project — reach v1.0.0 project count requirement
 

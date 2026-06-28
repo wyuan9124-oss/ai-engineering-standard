@@ -233,14 +233,14 @@ v0.5.0 is complete when:
 
 ---
 
-## Sprint 4: CI Integration (Planned)
+## Sprint 4: CI Integration ✅ (Complete)
 
 **Goal:** Design CI integration for automated Quality Gates.
 
 **Candidate Goals:**
-- CI pipeline template for AES projects
-- Automated gate execution in CI
-- Validation report generation
+- ✅ GitHub Actions workflow (.ai/ci/github-actions.yml) with 4 jobs: contract compliance, pre-commit checks, tests, validation report
+- ✅ Pre-commit checks run in CI via pwsh. Contract validation uses grep-based section presence check.
+- ✅ Validation report generated as Markdown artifact with pass/fail per gate
 
 ---
 
@@ -251,7 +251,8 @@ v0.6.0 is complete when:
 - [x] Sprint 1 deliverables are complete ✅
 - [x] Sprint 2 deliverables are complete ✅
 - [x] Sprint 3 deliverables are complete (Pre-commit hooks)
-- [ ] Sprint 4 deliverables are complete (CI integration)
+- [x] Sprint 4 deliverables are complete (CI integration)
 - [ ] At least one validation project exercises JSON Schema validation
 - [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
+
 

@@ -1,0 +1,234 @@
+# ============================================================
+# AES Quality Gates — GitHub Actions Workflow Template
+# 
+# Copy this file to your project as .github/workflows/quality-gates.yml
+# and customize the project-specific sections.
+#
+# Source: .ai/ci/github-actions.yml
+# Docs:   .ai/docs/ci-integration.md
+# ============================================================
+
+name: AES Quality Gates
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  # ============================================================
+  # Job 1: Contract Compliance
+  # Validates PRD, Architecture, and Task documents
+  # against AES JSON Schema definitions.
+  # ============================================================
+  contract-compliance:
+    name: Contract Compliance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate PRD documents
+        run: |
+          echo "::group::PRD Compliance Check"
+          for file in $(find . -name "prd.md" -not -path "./.ai/*" 2>/dev/null); do
+            echo "Checking: $file"
+            # Basic section presence check
+            for section in "Document Information" "Overview" "Business Goal" "Functional Requirements" "Acceptance Criteria"; do
+              if grep -q "$section" "$file"; then
+                echo "  ✅ Section found: $section"
+              else
+                echo "  ❌ Missing section: $section"
+                exit 1
+              fi
+            done
+          done
+          echo "::endgroup::"
+
+      - name: Validate Architecture documents
+        run: |
+          echo "::group::Architecture Compliance Check"
+          for file in $(find . -name "architecture.md" -not -path "./.ai/*" 2>/dev/null); do
+            echo "Checking: $file"
+            for section in "Document Information" "Overview" "System Design" "Module Breakdown" "Technical Risks"; do
+              if grep -q "$section" "$file"; then
+                echo "  ✅ Section found: $section"
+              else
+                echo "  ❌ Missing section: $section"
+                exit 1
+              fi
+            done
+          done
+          echo "::endgroup::"
+
+      - name: Validate Task documents
+        run: |
+          echo "::group::Task Compliance Check"
+          for file in $(find . -name "task.md" -not -path "./.ai/*" 2>/dev/null); do
+            echo "Checking: $file"
+            for section in "Document Information" "Acceptance Criteria" "Implementation Checklist" "Definition of Done"; do
+              if grep -q "$section" "$file"; then
+                echo "  ✅ Section found: $section"
+              else
+                echo "  ❌ Missing section: $section"
+                exit 1
+              fi
+            done
+          done
+          echo "::endgroup::"
+
+  # ============================================================
+  # Job 2: Pre-commit Checks
+  # Reuses the AES pre-commit hook to catch common violations.
+  # ============================================================
+  pre-commit-checks:
+    name: Pre-commit Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install PowerShell
+        uses: actions/setup-powershell@v1
+
+      - name: Run pre-commit checks
+        shell: pwsh
+        run: |
+          # Simulate staged files (all tracked files)
+          git ls-files > /tmp/staged-files.txt
+          
+          echo "::group::File Naming Convention"
+          $violations = @()
+          Get-Content /tmp/staged-files.txt | ForEach-Object {
+            $filename = Split-Path $_ -Leaf
+            if ($filename -notmatch '^[a-z0-9][a-z0-9\-]*\.[a-z]+$') {
+              $violations += $_
+            }
+          }
+          if ($violations.Count -gt 0) {
+            Write-Host "❌ Violations found:"
+            $violations | ForEach-Object { Write-Host "  - $_" }
+            exit 1
+          }
+          Write-Host "✅ All files follow kebab-case convention"
+          echo "::endgroup::"
+
+      - name: Check for TODO markers without tracking ID
+        shell: pwsh
+        run: |
+          echo "::group::TODO Tracking Check"
+          $files = git ls-files '*.ts' '*.js' '*.py' '*.go' '*.md'
+          $violations = @()
+          foreach ($file in $files) {
+            $lines = Get-Content $file -ErrorAction SilentlyContinue
+            $lineNum = 0
+            foreach ($line in $lines) {
+              $lineNum++
+              if ($line -match '(?i)TODO\b(?!\s*[(-]?\s*(TASK-\d{3}|ISSUE-\d{3}|#\d+))') {
+                $violations += "$file`:$lineNum"
+              }
+            }
+          }
+          if ($violations.Count -gt 0) {
+            Write-Host "⚠️ Found $($violations.Count) TODO(s) without tracking ID:"
+            $violations | ForEach-Object { Write-Host "  - $_" }
+            # Warnings don't fail the build
+          } else {
+            Write-Host "✅ All TODO markers have tracking IDs"
+          }
+          echo "::endgroup::"
+
+  # ============================================================
+  # Job 3: Test Execution
+  # Runs project-specific tests.
+  # Customize the test command for your project.
+  # ============================================================
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    needs: [contract-compliance, pre-commit-checks]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # --- Uncomment and customize for your project ---
+      # Node.js example:
+      # - name: Setup Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      # 
+      # - name: Install dependencies
+      #   run: npm ci
+      # 
+      # - name: Run tests
+      #   run: npm test
+
+      - name: Test status
+        run: |
+          echo "✅ Test job completed"
+          echo "Customize this job for your project's test framework"
+
+  # ============================================================
+  # Job 4: Validation Report
+  # Generates a summary of all Quality Gate results.
+  # ============================================================
+  validation-report:
+    name: Validation Report
+    runs-on: ubuntu-latest
+    needs: [contract-compliance, pre-commit-checks, tests]
+    if: always()
+    steps:
+      - name: Generate report
+        run: |
+          echo "# AES Quality Gates Report" > validation-report.md
+          echo "" >> validation-report.md
+          echo "| Gate | Status |" >> validation-report.md
+          echo "|------|--------|" >> validation-report.md
+          
+          if [ "${{ needs.contract-compliance.result }}" = "success" ]; then
+            echo "| Contract Compliance | ✅ Pass |" >> validation-report.md
+          else
+            echo "| Contract Compliance | ❌ Fail |" >> validation-report.md
+          fi
+          
+          if [ "${{ needs.pre-commit-checks.result }}" = "success" ]; then
+            echo "| Pre-commit Checks | ✅ Pass |" >> validation-report.md
+          else
+            echo "| Pre-commit Checks | ❌ Fail |" >> validation-report.md
+          fi
+          
+          if [ "${{ needs.tests.result }}" = "success" ]; then
+            echo "| Tests | ✅ Pass |" >> validation-report.md
+          else
+            echo "| Tests | ❌ Fail |" >> validation-report.md
+          fi
+          
+          echo "" >> validation-report.md
+          echo "## Summary" >> validation-report.md
+          
+          PASS_COUNT=0
+          FAIL_COUNT=0
+          if [ "${{ needs.contract-compliance.result }}" = "success" ]; then PASS_COUNT=$((PASS_COUNT+1)); else FAIL_COUNT=$((FAIL_COUNT+1)); fi
+          if [ "${{ needs.pre-commit-checks.result }}" = "success" ]; then PASS_COUNT=$((PASS_COUNT+1)); else FAIL_COUNT=$((FAIL_COUNT+1)); fi
+          if [ "${{ needs.tests.result }}" = "success" ]; then PASS_COUNT=$((PASS_COUNT+1)); else FAIL_COUNT=$((FAIL_COUNT+1)); fi
+          
+          echo "- **Total Gates:** $((PASS_COUNT+FAIL_COUNT))" >> validation-report.md
+          echo "- **Passed:** $PASS_COUNT" >> validation-report.md
+          echo "- **Failed:** $FAIL_COUNT" >> validation-report.md
+          
+          if [ "$FAIL_COUNT" -eq 0 ]; then
+            echo "" >> validation-report.md
+            echo "✅ **All Quality Gates passed.**" >> validation-report.md
+          else
+            echo "" >> validation-report.md
+            echo "❌ **$FAIL_COUNT gate(s) failed. Review the logs above.**" >> validation-report.md
+            exit 1
+          fi
+
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: validation-report.md

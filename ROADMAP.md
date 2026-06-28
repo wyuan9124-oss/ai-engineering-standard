@@ -90,7 +90,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Contract JSON Schema definitions — .ai/schemas/prd.json, task.json, architecture.json
 - [x] Cross-Harness Review protocol — .ai/docs/cross-harness-review.md (model selection, execution flow, verdict rules)
 - [x] Pre-commit hooks — .githooks/pre-commit (PowerShell, 5 checks), .ai/docs/pre-commit-hooks.md (documentation + setup guide)
-- CI integration for Quality Gates
+- [x] CI integration for Quality Gates — .ai/ci/github-actions.yml (4 jobs: compliance, pre-commit, tests, report) + .ai/docs/ci-integration.md (docs + customization)
 - Automated artifact traceability checking
 
 **Dependencies:** v0.5.0 memory layer, multiple project validations

@@ -1,22 +1,21 @@
-# AI Engineering Standard (AES)
+Quick Start
 
-> Model Agnostic AI Engineering Framework
+1
 
-## Vision
+Read PROJECT_CONTEXT
 
-Build once, work with any AI model.
+2
 
-## Goals
+Read Constitution
 
-- Standardize AI-assisted software development.
-- Separate workflow from model providers.
-- Reusable across projects.
-- Continuously evolving engineering standards.
+3
 
-## Current Version
+Read Workflow
 
-AES v0.1.0
+4
 
-## Status
+Read Current Sprint
 
-🚧 Under Construction
+5
+
+Start working

@@ -17,7 +17,8 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 | v0.1.0 | — | Initial Concept | Superseded |
 | v0.2.0 | — | Engineering Baseline | Superseded |
 | v0.3.0 | 2026-06 | Foundation Hardening | Superseded |
-| v0.4.0 | 2026-06 | Rules & Agent Ecosystem | **Current** |
+| v0.4.0 | 2026-06 | Rules & Agent Ecosystem | Superseded |
+| v0.5.0 | 2026-06 | Memory & Orchestration Foundation | **Current** |
 
 ---
 
@@ -41,7 +42,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 - [x] Upgrade Architecture Template
 - [x] Upgrade Backend Developer role (v0.1.0 → v0.4.0)
 - [x] Create AGENTS.md for cross-tool compatibility
-- [ ] Validate v0.4.0 with a real feature
+- [x] Validate v0.4.0 with a real feature — Password Reset, all 10 steps × 6 gates passed
 
 **Community Inspiration:**
 - [awesome-agv](https://github.com/irahardianto/awesome-agv): Three-tier rules, Rule Priority, Agent Personas
@@ -52,7 +53,7 @@ Product Analysis → Requirement Engineering → Architecture Design → Task Pl
 
 ---
 
-## v0.5.0 — Memory & Orchestration (Planned)
+## v0.5.0 — Memory & Orchestration Foundation
 
 **Theme:** Structured memory across sessions and multi-agent coordination.
 

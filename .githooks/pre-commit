@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# AES Pre-commit Hook (bash wrapper)
+# Calls the PowerShell implementation
+pwsh -NoProfile -ExecutionPolicy Bypass -File ".githooks/pre-commit.ps1"

@@ -222,14 +222,14 @@ v0.5.0 is complete when:
 
 ---
 
-## Sprint 3: Pre-commit Hooks (Planned)
+## Sprint 3: Pre-commit Hooks ✅ (Complete)
 
 **Goal:** Implement pre-commit hooks for basic Rules compliance.
 
 **Candidate Goals:**
-- Pre-commit hook for contract compliance validation
-- Pre-commit hook for secret scanning
-- Pre-commit hook for linting/formatting
+- ✅ Pre-commit hook created (.githooks/pre-commit) with 5 checks (naming, size, console.log, secrets, TODO)
+- ✅ Documentation (.ai/docs/pre-commit-hooks.md) with setup guide, customization, and bypass instructions
+- ⏳ Hook supports custom checks; linting/formatting is project-specific
 
 ---
 
@@ -250,7 +250,8 @@ v0.6.0 is complete when:
 
 - [x] Sprint 1 deliverables are complete ✅
 - [x] Sprint 2 deliverables are complete ✅
-- [ ] Sprint 3 deliverables are complete (Pre-commit hooks)
+- [x] Sprint 3 deliverables are complete (Pre-commit hooks)
 - [ ] Sprint 4 deliverables are complete (CI integration)
 - [ ] At least one validation project exercises JSON Schema validation
 - [ ] All release checklist items from RELEASE_STRATEGY.md are fulfilled
+
